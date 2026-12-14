@@ -1,0 +1,6 @@
+MAPPROBE version=1 domain=cdsp pd=unsigned hvx=1 vtcm_kib=8192 alloc=udmabuf slab_cap_mib=256
+MAPPROBE map flag=DELAYED_EXTENDED slabs_mapped=36 slab_mib=256 total_mib=9216 va_bits=36 map_ms=410
+MAPPROBE seq iters=3 checksum=ok bad_windows=0 gbps=41.2
+MAPPROBE expert windows=4096 win_kib=2048 checksum=ok bad_windows=0 gbps=28.7 p50_us=70 p99_us=140
+MAPPROBE unmap ok=1 ms=55
+MAPPROBE result=PASS reason=ok

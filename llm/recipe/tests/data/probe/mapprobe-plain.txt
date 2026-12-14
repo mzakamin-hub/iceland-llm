@@ -1,0 +1,3 @@
+MAPPROBE version=1 domain=cdsp pd=unsigned hvx=1 vtcm_kib=8192 alloc=udmabuf slab_cap_mib=256
+MAPPROBE map flag=none slabs_mapped=0 errno=22 first_failed_slab=0
+MAPPROBE result=FAIL reason=map

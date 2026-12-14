@@ -1,0 +1,487 @@
+# iceland-llm engine registry (format 1). One [[engine]] per (engine, build).
+# Facts only, each with a source in `sources.<field>`; no code is needed to add an engine.
+# Loaded and checked by iceland_recipe/registry.py (schema + sources + flags against recorded --help).
+#
+# Type lists use ggml type names (gguf.GGML_TYPES). "*" = every type the engine's CPU code knows.
+# Chips: cpu, gpu (Adreno 840 through Vulkan / turnip), npu (Hexagon v81 CDSP through FastRPC).
+
+format = 1
+
+[[engine]]
+id = "bmoe-cpu"
+name = "BigMoeOnEdge (CPU)"
+binary = "bmoe-server"
+bin_dir = "bmoe"
+version = "0.55.1"
+source = "Helldez/BigMoeOnEdge@9b83ce5"
+licence = "Apache-2.0"
+state = "built"
+formats = ["gguf"]
+archs = ["*"]
+on_unsupported = "refuse"
+api = "openai"
+help = "bmoe-params.json"
+lossless = true
+lossy_modes = ["hot-bias", "split-2+2"]
+spec = ["mtp", "ngram", "drafter"]
+requires = []
+[engine.types]
+cpu = ["*"]
+[engine.phases]
+prefill = ["cpu"]
+decode = ["cpu"]
+[engine.streaming]
+kind = "own-cache"
+cache_min_mb = 1500
+cache_flag = "--cache-mb"
+[engine.limits]
+max_ctx = 262144
+greedy_only = false
+vision = true
+[engine.flags]
+model = "--model"
+port = "--port"
+threads = "--threads"
+ctx = "--ctx-size"
+cache_mb = "--cache-mb"
+io_threads = "--io-threads"
+kv = "--cache-type-k"
+kv_v = "--cache-type-v"
+draft = "--draft"
+mmproj = "--mmproj"
+[engine.sources]
+version = "kit-out MANIFEST + tests/data/flags/SOURCE.txt (0.55.1)"
+licence = "github.com/Helldez/BigMoeOnEdge LICENSE"
+formats = "BMoE README: GGUF through its llama.cpp submodule"
+types = "llama.cpp CPU backend at the submodule pin: every ggml type"
+streaming = "bmoe-params.json: --cache-mb (cache_min 1500 MiB, refused below)"
+lossless = "BMoE docs: streamed output identical to resident; --expert-substitute and 2+2 slices are lossy"
+spec = "bmoe-params.json: --mtp-head, --ngram-*-match, --drafter-file"
+limits = "model-dependent; 256K is the largest train context we plan for"
+flags = "tests/data/flags/bmoe-params.json (recorded 14 Dec)"
+
+[[engine]]
+id = "bmoe-vk"
+name = "BigMoeOnEdge (Vulkan device cache)"
+binary = "bmoe-server"
+bin_dir = "bmoe-vk"
+version = "0.55.1"
+source = "Helldez/BigMoeOnEdge@9b83ce5 (GGML_VULKAN=ON)"
+licence = "Apache-2.0"
+state = "built"
+formats = ["gguf"]
+archs = ["*"]
+on_unsupported = "cpu"
+api = "openai"
+help = "bmoe-params.json"
+lossless = true
+lossy_modes = ["hot-bias"]
+spec = ["mtp", "ngram", "drafter"]
+requires = ["vulkan.turnip"]
+[engine.types]
+cpu = ["*"]
+gpu = ["F32", "F16", "BF16", "Q4_0", "Q4_1", "Q5_0", "Q5_1", "Q8_0", "Q2_K", "Q3_K", "Q4_K", "Q5_K", "Q6_K",
+       "IQ1_S", "IQ1_M", "IQ2_XXS", "IQ2_XS", "IQ2_S", "IQ3_XXS", "IQ3_S", "IQ4_XS", "IQ4_NL", "MXFP4"]
+[engine.phases]
+prefill = ["gpu", "cpu"]
+decode = ["gpu", "cpu"]
+[engine.streaming]
+kind = "own-cache"
+cache_min_mb = 1500
+cache_flag = "--device-cache-mb"
+[engine.limits]
+max_ctx = 262144
+greedy_only = false
+vision = true
+[engine.flags]
+model = "--model"
+port = "--port"
+threads = "--threads"
+ctx = "--ctx-size"
+cache_mb = "--cache-mb"
+device_cache_mb = "--device-cache-mb"
+devices = "--devices"
+io_threads = "--io-threads"
+kv = "--cache-type-k"
+kv_v = "--cache-type-v"
+draft = "--draft"
+mmproj = "--mmproj"
+[engine.sources]
+version = "kit-out/bin-vk (P3 build, 14 Dec)"
+licence = "github.com/Helldez/BigMoeOnEdge LICENSE"
+formats = "BMoE README"
+types = "llama.cpp ggml-vulkan at the submodule pin (P9 test-backend-ops on lavapipe)"
+streaming = "bmoe-params.json: --device-cache-mb"
+lossless = "BMoE docs: device cache computes the same experts"
+spec = "bmoe-params.json"
+limits = "as bmoe-cpu"
+flags = "tests/data/flags/bmoe-params.json"
+requires = "P9 gates ran on lavapipe only; the tablet needs turnip (stage 1)"
+
+[[engine]]
+id = "llama-cpu"
+name = "llama.cpp server (CPU)"
+binary = "llama-server"
+bin_dir = "llama"
+version = "b344b48"
+source = "ggml-org/llama.cpp@b344b48"
+licence = "MIT"
+state = "built"
+formats = ["gguf"]
+archs = ["*"]
+on_unsupported = "refuse"
+api = "openai"
+help = "llama-server-help.txt"
+lossless = true
+lossy_modes = []
+spec = ["mtp", "ngram", "drafter"]
+requires = []
+[engine.types]
+cpu = ["*"]
+[engine.phases]
+prefill = ["cpu"]
+decode = ["cpu"]
+[engine.streaming]
+kind = "page-cache"
+cache_min_mb = 0
+cache_flag = ""
+[engine.limits]
+max_ctx = 262144
+greedy_only = false
+vision = true
+[engine.flags]
+model = "--model"
+port = "--port"
+threads = "--threads"
+ctx = "-c"
+kv = "--cache-type-k"
+kv_v = "--cache-type-v"
+load_mode = "--load-mode"
+draft = "--spec-draft-n-max"
+mmproj = "--mmproj"
+[engine.sources]
+version = "tests/data/flags/SOURCE.txt (b344b48, 13 Dec)"
+licence = "github.com/ggml-org/llama.cpp LICENSE"
+formats = "llama.cpp README"
+types = "ggml-cpu: every ggml type"
+streaming = "mmap through the page cache (no expert streaming)"
+lossless = "reference engine"
+spec = "llama-server-help.txt: --spec-type"
+limits = "model-dependent"
+flags = "tests/data/flags/llama-server-help.txt (recorded 14 Dec)"
+
+[[engine]]
+id = "llama-vk"
+name = "llama.cpp server (Vulkan + MoE cache)"
+binary = "llama-server"
+bin_dir = "llama-vk"
+version = "b344b48"
+source = "ggml-org/llama.cpp@b344b48 (GGML_VULKAN=ON)"
+licence = "MIT"
+state = "built"
+formats = ["gguf"]
+archs = ["*"]
+on_unsupported = "cpu"
+api = "openai"
+help = "llama-server-help.txt"
+lossless = true
+lossy_modes = []
+spec = ["mtp", "ngram", "drafter"]
+requires = ["vulkan.turnip"]
+[engine.types]
+cpu = ["*"]
+gpu = ["F32", "F16", "BF16", "Q4_0", "Q4_1", "Q5_0", "Q5_1", "Q8_0", "Q2_K", "Q3_K", "Q4_K", "Q5_K", "Q6_K",
+       "IQ1_S", "IQ1_M", "IQ2_XXS", "IQ2_XS", "IQ2_S", "IQ3_XXS", "IQ3_S", "IQ4_XS", "IQ4_NL", "MXFP4"]
+[engine.phases]
+prefill = ["gpu"]
+decode = ["gpu"]
+[engine.streaming]
+kind = "odirect-cache"
+cache_min_mb = 512
+cache_flag = "--moe-cache-mib"
+[engine.limits]
+max_ctx = 262144
+greedy_only = false
+vision = true
+[engine.flags]
+model = "--model"
+port = "--port"
+threads = "--threads"
+ctx = "-c"
+gpu_layers = "-ngl"
+cpu_moe = "--cpu-moe"
+moe_cache_mib = "--moe-cache-mib"
+load_mode = "--load-mode"
+kv = "--cache-type-k"
+kv_v = "--cache-type-v"
+draft = "--spec-draft-n-max"
+mmproj = "--mmproj"
+[engine.sources]
+version = "kit-out/bin-vk (P3 build)"
+licence = "github.com/ggml-org/llama.cpp LICENSE"
+formats = "llama.cpp README"
+types = "ggml-vulkan supports_op at b344b48 (P9 test-backend-ops on lavapipe)"
+streaming = "moe-cache PRs #29887 #30966 #31233 #33698 in our pin: --cpu-moe + --moe-cache-mib; --load-mode dio"
+lossless = "same kernels as resident Vulkan"
+spec = "llama-server-help.txt"
+limits = "model-dependent"
+flags = "tests/data/flags/llama-server-help.txt"
+requires = "stage 1: turnip test-backend-ops + 30 min without a GPU hang"
+
+[[engine]]
+id = "llama-htp"
+name = "llama.cpp server (Hexagon NPU)"
+binary = "llama-server"
+bin_dir = "llama-htp"
+version = "b344b48"
+source = "ggml-org/llama.cpp@b344b48 (GGML_HEXAGON=ON, local SDK build)"
+licence = "MIT"
+state = "prepared"
+formats = ["gguf"]
+archs = ["*"]
+on_unsupported = "cpu"
+api = "openai"
+help = "llama-server-help.txt"
+lossless = true
+lossy_modes = []
+spec = ["ngram", "drafter"]
+requires = ["fastrpc.cdsp", "skel:libggml-htp-v81.so"]
+[engine.types]
+cpu = ["*"]
+npu = ["F32", "F16", "Q2_K", "Q3_K", "Q4_K", "Q5_K", "Q6_K", "Q4_0", "Q4_1", "Q5_0", "Q5_1", "Q8_0", "MXFP4",
+       "IQ4_XS", "IQ4_NL", "IQ2_XXS", "Q1_0"]
+[engine.phases]
+prefill = ["npu"]
+decode = ["npu"]
+[engine.streaming]
+kind = "page-cache"
+cache_min_mb = 0
+cache_flag = ""
+[engine.limits]
+max_ctx = 131072
+greedy_only = false
+vision = false
+[engine.flags]
+model = "--model"
+port = "--port"
+threads = "--threads"
+ctx = "-c"
+gpu_layers = "-ngl"
+device = "--device"
+kv = "--cache-type-k"
+kv_v = "--cache-type-v"
+mmproj = "--mmproj"
+[engine.env]
+GGML_HEXAGON_DMA64 = "0"
+[engine.published]
+points = [
+  { tok_s = 13.6, cache_gib = 0.0, storage_gbs = 4.42, quant = "Q4_0", model = "qwen3-8b", active_gib = 4.3 },
+]
+[engine.sources]
+published = "tb323fu-linux performance.md: Qwen3-8B Q4_0 tg 13.6 tok/s on the same SoC (mainline, NPU); active_gib = the Q4_0 file's weights"
+version = "our pin; build path sh/build-htp.sh"
+licence = "github.com/ggml-org/llama.cpp LICENSE"
+formats = "llama.cpp README"
+types = "ggml-hexagon supported types at b344b48 (sh/htp-types.sh, 13 Dec)"
+streaming = "mmap; no expert cache on the NPU path at our pin"
+lossless = "same weights; HTP kernels checked by test-backend-ops (stage 2)"
+spec = "MTP heads not offloaded to HTP at our pin"
+limits = "VTCM / session memory: 128K is the planning limit"
+flags = "tests/data/flags/llama-server-help.txt"
+requires = "tb323fu-linux docs: unsigned PD + GGML_HEXAGON_DMA64=0 on unpatched FastRPC; skel built with the Hexagon SDK, never shipped"
+env = "tb323fu-linux performance.md"
+
+[[engine]]
+id = "llama-distilled-qwen4-htp"
+name = "llama.cpp distilled Qwen4 Hexagon plugin (PR #34660)"
+binary = "llama-server"
+bin_dir = "llama-distilled"
+version = "pr34660"
+source = "ggml-org/llama.cpp PR #34660 (+ #34655 plugin framework), head to pin"
+licence = "MIT"
+state = "pr"
+formats = ["gguf", "pack:htp-v1"]
+archs = ["qwen4*"]
+on_unsupported = "refuse"
+api = "openai"
+help = ""
+lossless = true
+lossy_modes = []
+spec = ["mtp"]
+requires = ["fastrpc.cdsp", "fastrpc.extended_maps", "skel:distilled-qwen4"]
+[engine.types]
+npu = ["F32", "F16", "IQ4_NL", "Q4_0", "Q8_0", "Q6_K"]
+[engine.phases]
+prefill = ["npu"]
+decode = ["npu"]
+[engine.streaming]
+kind = "odirect-cache"
+cache_min_mb = 3072
+cache_flag = ""
+[engine.limits]
+max_ctx = 65536
+greedy_only = false
+vision = false
+[engine.flags]
+[engine.published]
+points = [
+  { tok_s = 9.9, cache_gib = 3.0, storage_gbs = 4.2, quant = "IQ4_NL", model = "qwen4-35b-a3b" },
+  { tok_s = 20.4, cache_gib = 14.0, storage_gbs = 4.2, quant = "IQ4_NL", model = "qwen4-35b-a3b" },
+]
+[engine.sources]
+version = "PR #34660 (max-krasnyansky, open on 14 Dec)"
+licence = "llama.cpp MIT"
+formats = "PR #34660 description: GGUF IQ4_NL/Q4_0/Q8_0/Q6_K or the htp-v1 pack"
+types = "PR #34660 description"
+streaming = "PR #34660: experts from flash with O_DIRECT; 3 GiB cache is its smallest published point"
+lossless = "PR #34660: same weights; Q8_0 KV"
+spec = "PR #34660: MTP"
+limits = "PR #34660: 64K context figures"
+flags = "not pinned yet: flags come with the pinned head"
+requires = "PR #34660 maps the whole expert set: needs extended maps (F5 boot); the skel is SDK-built"
+published = "PR #34660 description: v81 9.9 tok/s at 3 GiB, 20.4 at 14 GiB; storage of the phone assumed UFS 4.x 4.2 GB/s"
+
+[[engine]]
+id = "tensorfold-vk"
+name = "TensorFold (Vulkan, Exact mode)"
+binary = "tensorfold-server"
+bin_dir = "tensorfold"
+version = "upstream"
+source = "ashhart/TensorFold (port to aarch64 Linux)"
+licence = "Apache-2.0"
+state = "port"
+formats = ["nvfp4-safetensors"]
+archs = ["qwen4*", "qwen3_moe", "qwen3moe"]
+on_unsupported = "refuse"
+api = "openai"
+help = ""
+lossless = true
+lossy_modes = ["fast-2bit-experts"]
+spec = []
+requires = ["vulkan.turnip"]
+[engine.types]
+gpu = ["NVFP4", "F8_E4M3", "BF16", "F16", "F32"]
+[engine.phases]
+prefill = ["gpu"]
+decode = ["gpu"]
+[engine.streaming]
+kind = "own-cache"
+cache_min_mb = 2048
+cache_flag = ""
+npu_reserve_mb = 900
+[engine.limits]
+max_ctx = 32768
+greedy_only = false
+vision = false
+[engine.flags]
+[engine.published]
+points = [
+  { tok_s = 10.5, cache_gib = 0.0, storage_gbs = 4.2, quant = "NVFP4", model = "qwen4-35b-a3b", chip = "gpu" },
+  { tok_s = 11.3, cache_gib = 0.0, storage_gbs = 4.2, quant = "NVFP4", model = "qwen4-35b-a3b", chip = "gpu" },
+]
+thermal_ratio = 0.74
+[engine.sources]
+version = "github.com/ashhart/TensorFold (14 Dec)"
+licence = "ashhart/TensorFold LICENSE (the Android app is AGPL and is not used)"
+formats = "TensorFold README: NVFP4 safetensors, 47 GB for Qwen4-35B-A3B"
+types = "TensorFold README"
+streaming = "TensorFold README; NPU reserve 900 MB in Fast mode"
+lossless = "TensorFold README: Exact mode keeps the weights; Fast mode packs 2-bit experts (lossy)"
+spec = "none published"
+limits = "README figures at 32K"
+flags = "port pending"
+requires = "Vulkan on Adreno (S26 Ultra figures)"
+published = "TensorFold app 0.4.3/0.4.4 notes: Exact 10.5-11.3 tok/s on S26 Ultra (our SoC); cache size not stated"
+thermal_ratio = "TensorFold: sustained 8-12 vs 13.6 tok/s peak (Fast mode), ratio applied to Exact"
+
+[[engine]]
+id = "hexpiston"
+name = "HexPiston (Hexagon NPU, greedy)"
+binary = "hexpiston"
+bin_dir = "hexpiston"
+version = "upstream"
+source = "egavrin/HexPiston (glibc host port)"
+licence = "Apache-2.0"
+state = "port"
+formats = ["pack:hexpiston"]
+archs = ["qwen4*"]
+on_unsupported = "refuse"
+api = "adapter"
+help = ""
+lossless = true
+lossy_modes = []
+spec = ["dflash2", "lookup"]
+requires = ["fastrpc.cdsp", "fastrpc.extended_maps", "skel:hexpiston"]
+[engine.types]
+npu = ["Q3_K", "F16", "F32"]
+[engine.phases]
+prefill = ["npu"]
+decode = ["npu"]
+[engine.streaming]
+kind = "own-cache"
+cache_min_mb = 5760
+cache_flag = ""
+[engine.limits]
+max_ctx = 4096
+greedy_only = true
+vision = false
+[engine.flags]
+[engine.published]
+points = [
+  { tok_s = 13.8, cache_gib = 5.625, storage_gbs = 4.2, quant = "Q3_K", model = "qwen4-35b-a3b" },
+]
+[engine.sources]
+version = "github.com/egavrin/HexPiston (14 Dec)"
+licence = "HexPiston LICENSE (Apache-2.0)"
+formats = "HexPiston README: own pack + DFlash2 drafter pack"
+types = "HexPiston README: Q3_K experts"
+streaming = "HexPiston README: 5,760 MiB cache"
+lossless = "HexPiston README: greedy output identical to its reference"
+spec = "HexPiston README: DFlash2 + lookup (35-39 tok/s on edits)"
+limits = "HexPiston README: 4K context, greedy only"
+flags = "CLI; wrapped by our adapter"
+requires = "Android host today: needs a glibc port; skel SDK-built"
+published = "HexPiston README: 13.8-14 tok/s free text on SM8850"
+
+[[engine]]
+id = "qwen4-engine"
+name = "qwen4-engine (CPU, NEON)"
+binary = "qwen4-engine"
+bin_dir = "qwen4-engine"
+version = "upstream"
+source = "mladenrtl/qwen4-engine (port from macOS)"
+licence = "MIT"
+state = "port"
+formats = ["gguf"]
+archs = ["qwen4*"]
+on_unsupported = "refuse"
+api = "adapter"
+help = ""
+lossless = true
+lossy_modes = []
+spec = []
+requires = []
+[engine.types]
+cpu = ["F32", "F16", "BF16", "Q4_K", "Q5_K", "Q6_K", "Q8_0", "IQ4_XS", "IQ4_NL"]
+[engine.phases]
+prefill = ["cpu"]
+decode = ["cpu"]
+[engine.streaming]
+kind = "page-cache"
+cache_min_mb = 0
+cache_flag = ""
+[engine.limits]
+max_ctx = 32768
+greedy_only = false
+vision = false
+[engine.flags]
+[engine.sources]
+version = "github.com/mladenrtl/qwen4-engine (14 Dec)"
+licence = "qwen4-engine LICENSE (MIT)"
+formats = "README: GGUF"
+types = "README: K-quants and IQ4 (to confirm in the port)"
+streaming = "mmap"
+lossless = "README: matches llama.cpp output"
+spec = "none"
+limits = "README"
+flags = "CLI; wrapped by our adapter"

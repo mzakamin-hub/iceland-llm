@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# recorded model headers stay local (tokenizer data + chat templates of third-party repos)
+*.hdr.gz
+tests/data/extra/

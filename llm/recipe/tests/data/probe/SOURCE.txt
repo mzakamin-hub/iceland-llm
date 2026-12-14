@@ -1,0 +1,9 @@
+Probe fixtures for the device profile v2 tests (D2), 14 Dec 2026.
+
+All four files are CONSTRUCTED in the documented output formats, not recorded on the tablet:
+- vulkaninfo-*.txt: `vulkaninfo --summary` layout (Vulkan-Tools 1.3/1.4). The turnip values are what the
+  tablet's Mesa build is expected to print; the Adreno device id and versions are placeholders.
+- mapprobe-*.txt: S2.4 mapping probe contract v1 (iceland-llm-S2.4-mapprobe-contract.md). "plain" is the
+  expected q92pf result (EXTENDED refused, rc 2); "f5" is a PASS shape with made-up rates.
+T1 (tablet, owner's go) replaces them with recorded outputs.
+UUIDs are zeroed: the fixtures hold no device identifiers.

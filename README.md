@@ -15,6 +15,18 @@ Mesa turnip on the device). The jobs run BigMoeOnEdge's own test suite, which us
 check the Vulkan ops on lavapipe. Each job uploads the binaries with a `MANIFEST.sha256` and a `SOURCES.txt`
 naming the exact upstream commits.
 
+## Model planner and launcher (`llm/recipe`)
+
+`iceland-recipe` (Python 3.12, standard library only) reads a model file's GGUF header from Hugging Face by HTTP
+range requests, checks it against every engine and chip in `iceland_recipe/registry/engines.toml`, estimates the
+speed on the device, and writes a recipe: a ranked list of engine candidates with their settings. The launcher
+`iceland-llm-launch` starts the first candidate whose requirements are met and falls back to the next one if an
+engine fails to start or answer. See `llm/recipe/README.md`.
+
+The unit tests that need recorded model headers skip when those headers are absent: the headers carry the
+tokenizer data and chat templates of third-party model repositories, so they are recorded locally and not stored
+here.
+
 What this repository does not contain:
 
 - **The Hexagon (NPU) build.** It needs Qualcomm's Hexagon SDK, whose licence does not allow it in public CI or
