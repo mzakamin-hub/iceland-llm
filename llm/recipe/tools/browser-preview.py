@@ -26,8 +26,7 @@ def main(argv=None):
         if not n.endswith(".hdr.gz"):
             continue
         try:
-            meta, hdrs = hf.load_recorded(os.path.join(a.src, n))
-            f = compat.from_shape(model.ModelShape(hdrs, meta["name"]), meta["name"].rsplit("/", 1)[-1])
+            f, meta = compat.facts_from_recorded(os.path.join(a.src, n))
             cards.append(choose.assess(f, E, prof, a.use, a.floor, repo=meta.get("repo", "")))
             shards[f.name] = meta.get("shards") or []
         except Exception as ex:  # noqa: BLE001 - one bad fixture must not stop the preview

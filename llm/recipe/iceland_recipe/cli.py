@@ -16,6 +16,13 @@ def _out(args, obj, text):
         print(text)
 
 
+def _is_tarkh(path):
+    import gzip
+    import json
+    with gzip.open(path, "rb") as g:
+        return json.loads(g.readline()).get("format") == "tarkh"
+
+
 def _load_shape(args):
     """Model shape from --recorded FILE, a local .gguf (all shards), or repo + --file over HF."""
     if args.recorded:
@@ -170,6 +177,12 @@ def _profile(name):
 
 
 def _facts(args):
+    if args.recorded:
+        try:
+            f, meta = compat.facts_from_recorded(args.recorded)
+        except ValueError as e:
+            raise SystemExit("%s: %s" % (os.path.basename(args.recorded), e))
+        return f, f.shape, meta["shards"], meta.get("repo"), meta.get("revision"), None
     shape, shards, repo, rev, path = _load_shape(args)
     name = shards[0].get("path", "").rsplit("/", 1)[-1].replace(".gguf", "") if shards and not args.recorded else shape.name
     name = (name or shape.name).rsplit("/", 1)[-1]
@@ -215,12 +228,10 @@ def cmd_recommend(args):
     paths = sorted(os.path.join(args.source, n) for n in os.listdir(args.source) if n.endswith(".hdr.gz"))
     for p in paths:
         try:
-            meta, hdrs = hf.load_recorded(p)
-            sh = model.ModelShape(hdrs, meta["name"])
+            f, meta = compat.facts_from_recorded(p)
         except (gguf.GGUFError, OSError, ValueError, KeyError) as e:
             print("skip %s: %s" % (os.path.basename(p), e), file=sys.stderr)
             continue
-        f = compat.from_shape(sh, meta["name"].rsplit("/", 1)[-1])
         try:
             cards.append(choose.assess(f, engines, prof, args.use, args.floor, measured=meas, repo=meta.get("repo", "")))
         except (ArithmeticError, ValueError, KeyError) as e:

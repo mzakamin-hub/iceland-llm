@@ -30,12 +30,10 @@ def main(argv):
             if not name.endswith(".hdr.gz"):
                 continue
             try:
-                meta, hdrs = hf.load_recorded(os.path.join(src, name))
-                s = model.ModelShape(hdrs, meta["name"])
+                fa, meta = compat.facts_from_recorded(os.path.join(src, name))
             except Exception as e:  # noqa: BLE001 - a broken fixture is reported, not fatal
                 print("skip %s: %s" % (name, e), file=sys.stderr)
                 continue
-            fa = compat.from_shape(s, meta["name"].rsplit("/", 1)[-1])
             cells = []
             for b, p in profs.items():
                 for e in E.values():

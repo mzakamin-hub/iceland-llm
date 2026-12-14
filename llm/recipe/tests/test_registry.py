@@ -22,7 +22,7 @@ class TestRegistry(unittest.TestCase):
     def test_loads_and_is_clean(self):
         engs = registry.load()
         self.assertEqual(registry.check_doc(_doc()), [])
-        self.assertEqual(len(engs), 9)
+        self.assertEqual(len(engs), 11)
         for want in ("bmoe-cpu", "bmoe-vk", "llama-cpu", "llama-vk", "llama-htp", "llama-distilled-qwen4-htp",
                      "tensorfold-vk", "hexpiston", "qwen4-engine"):
             self.assertIn(want, engs)

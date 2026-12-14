@@ -31,7 +31,9 @@ def assess(facts, engines, prof, use="chat", floor="near", measured=None, gates=
                      key=lambda r: r["estimate"]["point"], default=None)
     return {
         "repo": repo, "file": facts.name, "format": facts.format, "arch": facts.arch, "quant": facts.quant,
-        "size_gib": round(facts.file_bytes / GIB, 2), "quality": qcls, "quality_source": qsrc,
+        # disk: the file plus any companion file it cannot run without (e.g. the .tarkh PLE table)
+        "size_gib": round((facts.file_bytes + (getattr(facts, "sidecar_bytes", 0) or 0)) / GIB, 2),
+        "quality": qcls, "quality_source": qsrc,
         "dense_gib": round(facts.dense_bytes / GIB, 2), "expert_gib": round(facts.expert_bytes / GIB, 2),
         "bpw": round(facts.bpw(), 2), "moe": facts.is_moe, "has_mtp": facts.has_mtp,
         "meets_floor": compat.meets_floor(qcls, floor), "licence": licence, "use": use, "floor": floor,

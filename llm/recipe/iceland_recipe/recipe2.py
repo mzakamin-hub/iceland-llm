@@ -13,8 +13,11 @@ TOOL = "iceland-recipe 0.2"
 # settings keys each candidate may carry (anything else is refused)
 SETTING_KEYS = {"ctx": int, "kv": str, "spec": str, "threads": int, "io_threads": int, "cache_mb": int,
                 "stream": str, "device_cache_mb": int, "devices": str, "load_mode": str, "gpu_layers": str,
-                "cpu_moe": bool, "moe_cache_mib": int, "device": str, "expert_cache_mb": int, "draft": int}
-KV_TYPES = ("f16", "q8_0")
+                "cpu_moe": bool, "moe_cache_mib": int, "device": str, "expert_cache_mb": int, "draft": int,
+                # where weights live: "experts" flash (streamed, RAM cache) / ram; "tables" (per-layer / n-gram
+                # lookup tables) flash / ram; row_stream: token-embedding rows from flash too (BMoE)
+                "experts": str, "tables": str, "row_stream": bool, "row_stream_mb": int}
+KV_TYPES = ("f16", "q8_0", "q4_0")
 LOAD_MODES = ("mmap", "mlock", "dio", "none")
 SPECS = ("none", "mtp", "ngram", "lookup", "dflash2", "drafter")
 LOSSY_STREAMS = r1.LOSSY_MODES
@@ -153,6 +156,10 @@ def validate(doc, engines=None):
             errs.append("%s: kv %r unknown" % (w, s.get("kv")))
         if floor == "lossless" and s.get("kv", "f16") != "f16":
             errs.append("%s: lossless floor needs kv f16" % w)
+        if s.get("kv") == "q4_0" and (floor == "lossless" or (floor == "near" and doc["recipe"].get("use") != "long")):
+            errs.append("%s: kv q4_0 is below the %s floor" % (w, floor))
+        if s.get("tables") not in (None, "flash", "ram"):
+            errs.append("%s: tables %r unknown (flash / ram)" % (w, s.get("tables")))
         if s.get("spec", "none") not in SPECS or (s.get("spec", "none") != "none" and s["spec"] not in eng.spec):
             errs.append("%s: spec %r not supported by %s" % (w, s.get("spec"), eng.id))
         if s.get("stream") and s["stream"] not in v1plan.MODES:
@@ -184,7 +191,7 @@ def candidate_args(doc, index, port=8765, engines=None):
     engines = engines or regmod.load()
     c = doc["candidate"][index]
     eng = engines[c["engine"]]
-    if eng.state in ("pr", "port") or not eng.flags:
+    if eng.state in ("pr", "port", "source") or not eng.flags:
         raise RecipeError("%s: flags not pinned yet (engine state %s)" % (eng.id, eng.state))
     paths = doc["model"].get("paths") or []
     if not paths or not paths[0]:
@@ -204,6 +211,8 @@ def candidate_args(doc, index, port=8765, engines=None):
         a += list(mode_flags)
         if "--moe-stream" in mode_flags:
             a += [F["cache_mb"], str(s.get("cache_mb", 0)), F["io_threads"], str(s.get("io_threads", 4))]
+        if s.get("row_stream") and "--row-stream" not in a:
+            a += ["--row-stream", F["row_stream_mb"], str(s.get("row_stream_mb", 64))]
     elif eng.id == "bmoe-vk":
         a += ["--moe-stream", "--overlap", F["devices"], s.get("devices", "Vulkan0"),
               F["device_cache_mb"], str(s.get("device_cache_mb", 0)), F["cache_mb"], str(s.get("cache_mb", 0)),
@@ -215,6 +224,20 @@ def candidate_args(doc, index, port=8765, engines=None):
         if s.get("cpu_moe"):
             a += [F["cpu_moe"], F["moe_cache_mib"], str(s.get("moe_cache_mib", 0))]
         a += [F["load_mode"], s.get("load_mode", "mmap")]
+    if eng.binary == "llama-server" and s.get("tables") == "flash":
+        if s.get("load_mode", "mmap") not in ("mmap",) and eng.id != "llama-htp":
+            raise RecipeError("tables on flash need load_mode mmap (llama.cpp lazy reads)")
+        a += [F["lazy_mode"], "on"]
+    # run-time add-ons (LoRA adapters, control vectors): llama-server only
+    adds = doc["model"].get("lora") or [], doc["model"].get("control_vector") or []
+    if adds[0] or adds[1]:
+        if eng.binary != "llama-server":
+            raise RecipeError("%s cannot apply a LoRA / control vector" % eng.id)
+        for p in adds[0]:
+            a += [F["lora"], p]
+        if adds[1]:
+            a += [F["control_vector"], ",".join("%s:%s" % (p, doc["model"].get("control_vector_scale", 1.0))
+                                               for p in adds[1])]
     elif eng.id == "llama-htp":
         a += [F["gpu_layers"], s.get("gpu_layers", "all"), F["device"], s.get("device", "HTP0")]
     sp = s.get("spec", "none")

@@ -129,6 +129,19 @@ class TestCompat(unittest.TestCase):
         self.assertIn("port", r["why"])
         self.assertEqual(compat.check(f, self.E["bmoe-cpu"], self.plain, "chat")["why"], "needs gguf")
 
+    def test_head_only_file_is_not_a_model(self):
+        # an MTP head shipped beside the full file: only the last block (+ embeddings / output) is in it
+        meta, hdrs = hf.load_recorded(QWEN4_IQ4XS)
+        s = model.ModelShape(hdrs, meta["name"])
+        last = "blk.%d." % (s.n_layers - 1)
+        s.tensors = [t for t in s.tensors if t.name.startswith(last) or not t.name.startswith("blk.")]
+        f = compat.from_shape(s, "mtp-head")
+        self.assertEqual(f.partial_of, "1 of %d layers" % s.n_layers)
+        r = compat.check(f, self.E["bmoe-cpu"], self.f5, "coding")
+        self.assertEqual(r["status"], "no")
+        self.assertIn("part of a model", r["why"])
+        self.assertFalse(hasattr(self.q4, "partial_of"))
+
     def test_drafter_is_not_a_model(self):
         g = copy.copy(self.d8)
         g.arch = "dflash"

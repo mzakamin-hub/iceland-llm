@@ -20,12 +20,14 @@ DEFAULT_PATH = os.path.join(HERE, "registry", "engines.toml")
 FLAGS_DIR = os.path.join(HERE, "registry", "flags")
 
 CHIPS = ("cpu", "gpu", "npu")
-STATES = ("built", "prepared", "pr", "port")          # built > prepared (build path ready) > pr / port
-FORMATS = ("gguf", "nvfp4-safetensors", "pack:htp-v1", "pack:hexpiston")
+# built > prepared (build path ready) > source (upstream builds for aarch64 Linux from its source, not built by us
+# yet) > pr / port
+STATES = ("built", "prepared", "source", "pr", "port")
+FORMATS = ("gguf", "nvfp4-safetensors", "pack:htp-v1", "pack:hexpiston", "tarkh", "pack:strata")
 STREAM_KINDS = ("none", "page-cache", "odirect-cache", "own-cache")
 APIS = ("openai", "adapter")
 ON_UNSUPPORTED = ("cpu", "refuse")
-SPEC_KINDS = ("mtp", "ngram", "drafter", "dflash2", "lookup")
+SPEC_KINDS = ("mtp", "ngram", "drafter", "dflash2", "lookup", "suffix")
 
 _FIELDS = {
     "id": str, "name": str, "binary": str, "bin_dir": str, "version": str, "source": str, "licence": str,

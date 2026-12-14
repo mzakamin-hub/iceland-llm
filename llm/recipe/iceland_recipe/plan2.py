@@ -32,7 +32,12 @@ REF = {"qwen4-35b-a3b": {"IQ4_NL": {"expert_gib": 17.0818, "demand_gib": 0.5338,
 
 PATH = {"bmoe-cpu": "cpu-stream", "llama-cpu": "cpu-stream", "qwen4-engine": "cpu-native",
         "bmoe-vk": "gpu-cache", "llama-vk": "gpu-cache", "tensorfold-vk": "gpu-cache",
-        "llama-distilled-qwen4-htp": "npu-stream", "hexpiston": "npu-stream", "llama-htp": "npu-resident"}
+        "llama-distilled-qwen4-htp": "npu-stream", "hexpiston": "npu-stream", "llama-htp": "npu-resident",
+        "tarkh-cpu": "cpu-own-stream", "strata": "no-build"}
+# tarkh CPU (engine-own hot-expert pool + pread of cold experts): seconds per GiB of weights touched per token,
+# from its published plain decode point (no drafting). The CPU of the publisher's phone is a generation older
+# than ours; the band keeps the published K as its low end until our tablet measures.
+TARKH_OURS_X = (1.0, 1.25)
 
 
 def v1_device(prof):
@@ -96,8 +101,10 @@ def _cache_budget(facts, prof, ctx, eng, kv_factor=0.53):
     return max(0.0, budget - facts.dense_bytes - kv - reserve)
 
 
-def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=None, engines=None):
-    """-> {"engine", "path", "tok_s": [lo, hi], "source", "cache_gib", "hit", "prefill_tok_s", "detail"}."""
+def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=None, engines=None, kv="q8_0"):
+    """-> {"engine", "path", "tok_s": [lo, hi], "source", "cache_gib", "hit", "prefill_tok_s", "detail"}.
+    kv: the KV cache type (f16 / q8_0 / q4_0); it sizes the KV against the RAM budget."""
+    kvf = compat.KV_FACTOR.get(kv, 0.53)
     path = PATH.get(eng.id, "cpu-stream")
     out = {"engine": eng.id, "path": path, "decode": eng.decode_chip, "prefill": eng.prefill_chip}
     m = _measured(measured, eng.id, facts)
@@ -108,7 +115,7 @@ def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=Non
         dev = v1_device(prof)
         if cache_gib is not None:
             dev["cache_cap_gib"] = cache_gib
-        r = v1plan.plan(facts.shape, dev, ctx=ctx, speculation="none")
+        r = v1plan.plan(facts.shape, dev, ctx=ctx, kv_type_bytes=2.0 * kvf, speculation="none")
         if eng.id == "llama-cpu":
             mode = next((x for x in r["modes"] if x["mode"] == ("resident" if r["verdict"] == "fits" else "mmap")), None)
         else:
@@ -123,7 +130,7 @@ def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=Non
                    mode=mode["mode"], prefill_tok_s=(r.get("prefill") or {}).get("prefill_tps"),
                    detail="v1 model, mode %s; assumed: %s" % (mode["mode"], ", ".join(r["assumed"]) or "none"))
     elif path == "gpu-cache":
-        cache = _cache_budget(facts, prof, ctx, eng) if cache_gib is None else cache_gib * GIB
+        cache = _cache_budget(facts, prof, ctx, eng, kv_factor=kvf) if cache_gib is None else cache_gib * GIB
         cache = min(cache, facts.expert_bytes)
         h = _hit(cache, facts.expert_bytes) if facts.is_moe else 1.0
         if not facts.is_moe and facts.dense_bytes > _cache_budget(facts, prof, ctx, eng) + facts.dense_bytes:
@@ -158,7 +165,7 @@ def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=Non
         fit = _npu_fit(eng, engines)
         if not fit:
             return _none(out, "no published calibration")
-        cache = _cache_budget(facts, prof, ctx, eng) if cache_gib is None else cache_gib * GIB
+        cache = _cache_budget(facts, prof, ctx, eng, kv_factor=kvf) if cache_gib is None else cache_gib * GIB
         cache = min(cache, facts.expert_bytes)
         if cache < eng.streaming["cache_min_mb"] << 20:
             return _none(out, "cache %.1f GiB below the engine's %d MiB minimum" % (cache / GIB, eng.streaming["cache_min_mb"]))
@@ -171,6 +178,30 @@ def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=Non
                    prefill_tok_s=NPU_PREFILL[0],
                    detail="fit to %d published point(s): K %.4f s/GiB, R %.2f GB/s at %.1f GB/s storage"
                           % (fit["points"], fit["K"], fit["R"], fit["storage_gbs"]))
+    elif path == "cpu-own-stream":
+        p = next((p for p in eng.published if p.get("active_gib") and not p.get("spec")), None)
+        if not p:
+            return _none(out, "no published calibration")
+        if not facts.is_moe:
+            return _none(out, "estimate covers MoE files only")
+        k = 1.0 / (p["tok_s"] * p["active_gib"])                 # s per GiB touched, publisher's CPU, all hot
+        cache = _cache_budget(facts, prof, ctx, eng, kv_factor=kvf) if cache_gib is None else cache_gib * GIB
+        if cache < facts.expert_bytes and cache < eng.streaming["cache_min_mb"] << 20:
+            return _none(out, "cache %.1f GiB below the engine's %d MiB minimum" % (cache / GIB, eng.streaming["cache_min_mb"]))
+        cache = min(cache, facts.expert_bytes)
+        h = _hit(cache, facts.expert_bytes)
+        miss = (1 - h) * facts.token_demand_bytes
+        active = (facts.dense_bytes + facts.token_demand_bytes) / GIB
+
+        def tps(x):
+            t_cpu = active * k / x
+            t_io = miss / (storage * v1plan.IO_EFF * GB)
+            return 1.0 / v1plan.decode_time(t_cpu, t_io, v1plan.OVERLAP)
+        lo, hi = tps(TARKH_OURS_X[0]), tps(TARKH_OURS_X[1])
+        out.update(tok_s=[lo, hi], point=(lo + hi) / 2, source="published", cache_gib=round(cache / GIB, 2),
+                   hit=round(h, 3), prefill_tok_s=_cpu_prefill(facts, prof),
+                   detail="published plain point %.2f tok/s at %.2f GiB/token (%s); hit %.2f at our %.1f GB/s"
+                          % (p["tok_s"], p["active_gib"], p.get("device", "?"), h, storage))
     elif path == "npu-resident":
         p = next((p for p in eng.published if p.get("active_gib")), None)
         if not p or facts.shape is None:
@@ -183,6 +214,8 @@ def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=Non
         est = npu_bw / active
         out.update(tok_s=[est * DEFAULT_RANGE[0], est], point=est, source="published", cache_gib=0.0, hit=1.0,
                    prefill_tok_s=NPU_PREFILL[0], detail="npu %.1f GiB/s from the published %s point" % (npu_bw, p["model"]))
+    elif path == "no-build":
+        return _none(out, "no build for this hardware (its published figures are from other chips)")
     else:
         return _none(out, "unknown path")
     # drafting: while expert reads dominate, drafts widen the read set (BMoE: MTP x0.82, n-gram x1.29 on the
@@ -193,6 +226,11 @@ def estimate(facts, eng, prof, ctx=8192, cache_gib=None, spec=None, measured=Non
                     (path == "gpu-cache" and (out.get("hit") or 1.0) < 0.95)
         if path == "npu-stream":
             f, why = 1.0, "published figure includes the engine's drafting"
+        elif path == "cpu-own-stream":
+            # its own lossless drafters; widen the read set while experts still miss
+            f = SPEC_PRIOR_ACCEL.get(spec, 1.0) if (out.get("hit") or 0) >= 0.95 else \
+                (v1plan.SPEC_PRIOR.get((spec, "stream")) or 1.0)
+            why = "accelerator prior (assumed; experts mostly hot)" if (out.get("hit") or 0) >= 0.95 else "BMoE streaming prior"
         elif path.startswith("cpu") or streaming:
             f = v1plan.SPEC_PRIOR.get((spec, "stream" if streaming else "resident")) or 1.0
             why = "BMoE prior (%s)" % ("streaming" if streaming else "resident")

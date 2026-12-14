@@ -49,7 +49,7 @@ class TestRecipe2(unittest.TestCase):
         n = 0
         for i, c in enumerate(self.doc["candidate"]):
             eng = self.E[c["engine"]]
-            if eng.state in ("pr", "port"):
+            if eng.state in ("pr", "port", "source"):
                 with self.assertRaises(recipe2.RecipeError):
                     recipe2.candidate_args(self.doc, i, engines=self.E)
                 continue

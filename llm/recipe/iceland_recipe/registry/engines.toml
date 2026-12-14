@@ -35,7 +35,7 @@ kind = "own-cache"
 cache_min_mb = 1500
 cache_flag = "--cache-mb"
 [engine.limits]
-max_ctx = 262144
+max_ctx = 1048576
 greedy_only = false
 vision = true
 [engine.flags]
@@ -49,6 +49,7 @@ kv = "--cache-type-k"
 kv_v = "--cache-type-v"
 draft = "--draft"
 mmproj = "--mmproj"
+row_stream_mb = "--row-stream-mb"
 [engine.sources]
 version = "kit-out MANIFEST + tests/data/flags/SOURCE.txt (0.55.1)"
 licence = "github.com/Helldez/BigMoeOnEdge LICENSE"
@@ -57,7 +58,7 @@ types = "llama.cpp CPU backend at the submodule pin: every ggml type"
 streaming = "bmoe-params.json: --cache-mb (cache_min 1500 MiB, refused below)"
 lossless = "BMoE docs: streamed output identical to resident; --expert-substitute and 2+2 slices are lossy"
 spec = "bmoe-params.json: --mtp-head, --ngram-*-match, --drafter-file"
-limits = "model-dependent; 256K is the largest train context we plan for"
+limits = "bmoe-params.json ctx-size max 1048576; the model's own context_length caps it (Qwen4 GGUF: 1048576, rope base 1e7)"
 flags = "tests/data/flags/bmoe-params.json (recorded 14 Dec)"
 
 [[engine]]
@@ -90,7 +91,7 @@ kind = "own-cache"
 cache_min_mb = 1500
 cache_flag = "--device-cache-mb"
 [engine.limits]
-max_ctx = 262144
+max_ctx = 1048576
 greedy_only = false
 vision = true
 [engine.flags]
@@ -106,6 +107,7 @@ kv = "--cache-type-k"
 kv_v = "--cache-type-v"
 draft = "--draft"
 mmproj = "--mmproj"
+row_stream_mb = "--row-stream-mb"
 [engine.sources]
 version = "kit-out/bin-vk (P3 build, 14 Dec)"
 licence = "github.com/Helldez/BigMoeOnEdge LICENSE"
@@ -146,7 +148,7 @@ kind = "page-cache"
 cache_min_mb = 0
 cache_flag = ""
 [engine.limits]
-max_ctx = 262144
+max_ctx = 1048576
 greedy_only = false
 vision = true
 [engine.flags]
@@ -159,6 +161,9 @@ kv_v = "--cache-type-v"
 load_mode = "--load-mode"
 draft = "--spec-draft-n-max"
 mmproj = "--mmproj"
+lazy_mode = "--lazy-mode"
+lora = "--lora"
+control_vector = "--control-vector-scaled"
 [engine.sources]
 version = "tests/data/flags/SOURCE.txt (b344b48, 13 Dec)"
 licence = "github.com/ggml-org/llama.cpp LICENSE"
@@ -167,7 +172,7 @@ types = "ggml-cpu: every ggml type"
 streaming = "mmap through the page cache (no expert streaming)"
 lossless = "reference engine"
 spec = "llama-server-help.txt: --spec-type"
-limits = "model-dependent"
+limits = "model-dependent: n_ctx_train from the GGUF (Qwen4: 1048576); 1M checked by the Strata pack's 902K needle on other hardware, not ours"
 flags = "tests/data/flags/llama-server-help.txt (recorded 14 Dec)"
 
 [[engine]]
@@ -200,7 +205,7 @@ kind = "odirect-cache"
 cache_min_mb = 512
 cache_flag = "--moe-cache-mib"
 [engine.limits]
-max_ctx = 262144
+max_ctx = 1048576
 greedy_only = false
 vision = true
 [engine.flags]
@@ -216,6 +221,9 @@ kv = "--cache-type-k"
 kv_v = "--cache-type-v"
 draft = "--spec-draft-n-max"
 mmproj = "--mmproj"
+lazy_mode = "--lazy-mode"
+lora = "--lora"
+control_vector = "--control-vector-scaled"
 [engine.sources]
 version = "kit-out/bin-vk (P3 build)"
 licence = "github.com/ggml-org/llama.cpp LICENSE"
@@ -224,7 +232,7 @@ types = "ggml-vulkan supports_op at b344b48 (P9 test-backend-ops on lavapipe)"
 streaming = "moe-cache PRs #29887 #30966 #31233 #33698 in our pin: --cpu-moe + --moe-cache-mib; --load-mode dio"
 lossless = "same kernels as resident Vulkan"
 spec = "llama-server-help.txt"
-limits = "model-dependent"
+limits = "as llama-cpu"
 flags = "tests/data/flags/llama-server-help.txt"
 requires = "stage 1: turnip test-backend-ops + 30 min without a GPU hang"
 
@@ -271,6 +279,9 @@ device = "--device"
 kv = "--cache-type-k"
 kv_v = "--cache-type-v"
 mmproj = "--mmproj"
+lazy_mode = "--lazy-mode"
+lora = "--lora"
+control_vector = "--control-vector-scaled"
 [engine.env]
 GGML_HEXAGON_DMA64 = "0"
 [engine.published]
@@ -442,6 +453,106 @@ limits = "HexPiston README: 4K context, greedy only"
 flags = "CLI; wrapped by our adapter"
 requires = "Android host today: needs a glibc port; skel SDK-built"
 published = "HexPiston README: 13.8-14 tok/s free text on SM8850"
+
+[[engine]]
+id = "tarkh-cpu"
+name = "Tarkh quanta_core (CPU, NEON / i8mm)"
+binary = "quanta_core"
+bin_dir = "tarkh"
+version = "2.1.3"
+source = "RubenTorney/tarkh@e2e24e7997a5e4607296b1b1d490dc9dd5a99ee2"
+licence = "AGPL-3.0-or-later (dual: commercial licence for closed / OEM distribution)"
+state = "source"
+formats = ["tarkh"]
+archs = ["qwen4_moe"]
+on_unsupported = "refuse"
+api = "openai"
+help = ""
+lossless = true
+lossy_modes = []
+spec = ["dflash2", "mtp", "suffix"]
+requires = []
+[engine.types]
+cpu = ["TVQ1P5_2D", "TVQ2", "TVQ2P5", "TVQ3", "TVQ4", "INT8ROW", "BF16", "F32"]
+[engine.phases]
+prefill = ["cpu"]
+decode = ["cpu"]
+[engine.streaming]
+kind = "own-cache"
+cache_min_mb = 1024
+cache_flag = ""
+[engine.limits]
+max_ctx = 131072
+greedy_only = false
+vision = true
+[engine.flags]
+model = "--model"
+port = "--port"
+host = "--host"
+threads = "-t"
+ctx = "--ctx"
+ple_file = "--ple-file"
+draft = "--dflash2"
+serve = "--serve"
+[engine.published]
+points = [
+  { tok_s = 19.43, active_gib = 1.4511, cache_gib = 7.56, storage_gbs = 4.2, quant = "TARKH-STD", model = "qwen4-35b-a3b", device = "Galaxy S24 Ultra (Snapdragon 8 Gen 3, 12 GB)" },
+  { tok_s = 39.6, active_gib = 1.4511, cache_gib = 7.56, storage_gbs = 4.2, quant = "TARKH-STD", model = "qwen4-35b-a3b", device = "Galaxy S24 Ultra", spec = "dflash2" },
+]
+[engine.sources]
+version = "github.com/RubenTorney/tarkh release v2.1.3 = main e2e24e7 (14 Dec 2026)"
+licence = "tarkh LICENSE (GNU AGPL v3) + COMMERCIAL-LICENSE.md + NOTICE (read 14 Dec); v2.1.0/2.1.1 release notes say Apache-2.0, LICENSE wins"
+formats = "docs/TARKH-FORMAT.md: TARKH001 only; no GGUF / safetensors converter in the repo (14 Dec)"
+types = "docs/TARKH-FORMAT.md code table + recorded manifests (tools/record-tarkh.py)"
+streaming = "README: hot-expert RAM pool, cold experts by pread; hot pool size flag not documented (cache_min assumed)"
+lossless = "README: output parity with its own reference; the quantisation itself is in the file"
+spec = "README / HF card: DFlash-2 pack, EAGLE-3, MTP, suffix drafter"
+limits = "HF card: --ctx 131072 in its serve example (README claims 256K with MFlashKV); vision via an mmproj GGUF; sampling not verified"
+flags = "HF card serve example (not checked against a --help: engine not built yet)"
+published = "README benchmark table: plain B=1 decode 19.43 tok/s; v2.1 notes 39.6-50.2 with DFlash-2; active_gib from our recorded header of Qwen4-35B-A3B-Tarkh-v2.tarkh; cache_gib = all experts (12 GB phone) and storage 4.2 GB/s assumed"
+
+[[engine]]
+id = "strata"
+name = "Strata (expert pack + n-gram table from flash, 1M context)"
+binary = "strata"
+bin_dir = "strata"
+version = "0.1.74"
+source = "alesha-pro/Strata@ead3842d1a8f8020e54ddaa24da26d77bce071ca"
+licence = "MIT"
+state = "port"
+formats = ["pack:strata", "gguf"]
+archs = ["qwen4*"]
+on_unsupported = "refuse"
+api = "openai"
+help = ""
+lossless = true
+lossy_modes = []
+spec = ["mtp", "dflash2"]
+requires = []
+[engine.types]
+gpu = ["Q4_K", "Q5_K", "Q6_K", "Q8_0", "IQ3_XXS", "IQ2_XXS", "IQ4_XS", "Q4_0"]
+[engine.phases]
+prefill = ["gpu"]
+decode = ["gpu"]
+[engine.streaming]
+kind = "own-cache"
+cache_min_mb = 2048
+cache_flag = "--expert-cache"
+[engine.limits]
+max_ctx = 1048576
+greedy_only = false
+vision = false
+[engine.flags]
+[engine.sources]
+version = "docs/CAPABILITIES.md at ead3842 (engines 0.1.74, 7 Dec 2026)"
+licence = "github.com/alesha-pro/Strata LICENSE (MIT)"
+formats = "liqdmetal/Qwen4-35B-A3B-1M-Strata-Pack QUICKSTART: --pack dir + --native trunk GGUF + --ple-gguf table"
+types = "Strata docs/QUANTS.md (not checked per type for us)"
+streaming = "QUICKSTART: --expert-cache auto --expert-profile; --ple-io direct reads the n-gram table on demand"
+lossless = "pack = the published quant rearranged; same weights"
+spec = "QUICKSTART: --mtp dir --spec 4; repo description: DFlash 2"
+limits = "Strata pack README: 1,048,576 configured, needle found at 902K (RTX 5090)"
+flags = "not pinned: no build for our hardware"
 
 [[engine]]
 id = "qwen4-engine"
