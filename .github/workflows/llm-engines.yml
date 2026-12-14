@@ -59,8 +59,15 @@ jobs:
           }
           get llama.cpp "$LLAMA_REPO" "$LLAMA_REF"
           get BigMoeOnEdge "$BMOE_REPO" "$BMOE_REF"
+          # BigMoeOnEdge builds against its own pinned llama.cpp fork (a submodule); webview is only for the
+          # desktop app, which is not built here
+          git -C BigMoeOnEdge submodule update --init --depth 1 third_party/llama.cpp \
+            || git -C BigMoeOnEdge submodule update --init third_party/llama.cpp
+          test -f BigMoeOnEdge/third_party/llama.cpp/CMakeLists.txt
+          git -C BigMoeOnEdge submodule status third_party/llama.cpp
           git clone -q --depth 1 --branch "$FIO_REF" "$FIO_REPO" fio
-          for d in llama.cpp BigMoeOnEdge fio; do echo "$d $(git -C $d rev-parse HEAD)"; done | tee SOURCES.txt
+          { for d in llama.cpp BigMoeOnEdge fio; do echo "$d $(git -C $d rev-parse HEAD)"; done
+            echo "BigMoeOnEdge/third_party/llama.cpp $(git -C BigMoeOnEdge/third_party/llama.cpp rev-parse HEAD)"; } | tee SOURCES.txt
 
       - name: llama.cpp
         run: |
@@ -73,9 +80,12 @@ jobs:
       - name: BigMoeOnEdge
         run: |
           VK=""; [ "${{ matrix.backend }}" = vulkan ] && VK="-DGGML_VULKAN=ON"
+          # the test gates generate their tiny models with the fork's gguf-py (+ numpy)
+          python3 -m venv venv && venv/bin/pip install -q numpy ./BigMoeOnEdge/third_party/llama.cpp/gguf-py
           cmake -S BigMoeOnEdge -B b-bmoe -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF \
-            -DBMOE_BUILD_DESKTOP=OFF -DBMOE_BUILD_TOOLS=ON -DBMOE_BUILD_TESTS=ON $VK
+            -DBMOE_BUILD_DESKTOP=OFF -DBMOE_BUILD_TOOLS=ON -DBMOE_BUILD_TESTS=ON -DPYTHON3="$PWD/venv/bin/python" $VK
           cmake --build b-bmoe -j "$(nproc)"
+          for b in bmoe-server bmoe-cli; do find b-bmoe -type f -name $b | grep -q . || { echo "bmoe build made no $b"; exit 1; }; done
 
       - name: fio
         if: matrix.backend == 'cpu'
@@ -98,13 +108,19 @@ jobs:
         run: |
           K=kit/bin${{ matrix.backend == 'vulkan' && '-vk' || '' }}; mkdir -p $K/llama $K/bmoe
           cp -a b-llama/bin/llama-server b-llama/bin/llama-bench b-llama/bin/llama-cli b-llama/bin/test-backend-ops b-llama/bin/*.so* $K/llama/
-          cp -a b-bmoe/bin/bmoe-server b-bmoe/bin/bmoe-cli b-bmoe/bin/bmoe-iobench b-bmoe/bin/*.so* $K/bmoe/
+          # BigMoeOnEdge's output folders differ between native and cross builds: find each file by name
+          for b in bmoe-server bmoe-cli bmoe-iobench; do
+            f=$(find b-bmoe -type f -name "$b" -perm -u+x | head -1); test -n "$f" || { echo "missing $b"; exit 1; }
+            cp -a "$f" $K/bmoe/
+          done
+          find b-bmoe -name 'lib*.so*' \( -type f -o -type l \) ! -path '*/CMakeFiles/*' -exec cp -a {} $K/bmoe/ \;
           [ -x fio/fio ] && cp -a fio/fio $K/ || true
           cp SOURCES.txt kit/
           ( cd kit && find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256 )
           ! find kit -type f -exec file {} + | grep 'ELF' | grep -v aarch64
           objdump -T $K/llama/llama-server $K/bmoe/bmoe-server | grep -o 'GLIBC_2\.[0-9]*' | sort -uV | tail -1
           $K/llama/llama-server --version; LD_LIBRARY_PATH=$K/bmoe $K/bmoe/bmoe-cli --version
+          LD_LIBRARY_PATH=$K/bmoe ldd $K/bmoe/bmoe-server | grep 'not found' && exit 1 || true
 
       - uses: actions/upload-artifact@v4
         with:
