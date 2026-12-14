@@ -16,9 +16,9 @@ permissions:
 
 env:
   LLAMA_REPO: https://github.com/ggml-org/llama.cpp
-  LLAMA_REF: b344b48b1fd6
+  LLAMA_REF: b344b48b1fd6c54eaaf976d1743f7f0459e5d196
   BMOE_REPO: https://github.com/Helldez/BigMoeOnEdge
-  BMOE_REF: 9b83ce529219
+  BMOE_REF: 9b83ce5292193826a297b137800f24e9e0ef90f6
   FIO_REPO: https://github.com/axboe/fio
   FIO_REF: fio-3.41
   LLVM: "22"
@@ -46,9 +46,19 @@ jobs:
 
       - name: Sources at pinned commits
         run: |
-          fetch() { git init -q "$1" && git -C "$1" fetch -q --depth 1 "$2" "$3" && git -C "$1" checkout -q FETCH_HEAD; }
-          fetch llama.cpp "$LLAMA_REPO" "$LLAMA_REF" || { git clone -q --filter=blob:none "$LLAMA_REPO" llama.cpp && git -C llama.cpp checkout -q "$LLAMA_REF"; }
-          fetch BigMoeOnEdge "$BMOE_REPO" "$BMOE_REF" || { git clone -q --filter=blob:none "$BMOE_REPO" BigMoeOnEdge && git -C BigMoeOnEdge checkout -q "$BMOE_REF"; }
+          # full 40-character commit ids: GitHub serves a single commit by its full id only
+          get() {
+            rm -rf "$1"; git init -q "$1"
+            if ! git -C "$1" fetch -q --depth 1 "$2" "$3"; then
+              rm -rf "$1"; git clone -q --filter=blob:none "$2" "$1"; git -C "$1" checkout -q "$3"
+            else
+              git -C "$1" checkout -q FETCH_HEAD
+            fi
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+            test -f "$1/CMakeLists.txt"
+          }
+          get llama.cpp "$LLAMA_REPO" "$LLAMA_REF"
+          get BigMoeOnEdge "$BMOE_REPO" "$BMOE_REF"
           git clone -q --depth 1 --branch "$FIO_REF" "$FIO_REPO" fio
           for d in llama.cpp BigMoeOnEdge fio; do echo "$d $(git -C $d rev-parse HEAD)"; done | tee SOURCES.txt
 
