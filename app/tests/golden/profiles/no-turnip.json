@@ -1,0 +1,76 @@
+{
+ "boot_id": "fake-nt",
+ "created": 1797363348,
+ "desc": "OnePlus Pad 4 (SM8850), Arch Linux ARM + KDE Plasma, mainline kernel",
+ "fields": {
+  "cpu.bw_gbs": {
+   "source": "default",
+   "value": 35.0
+  },
+  "cpu.prefill_gflops": {
+   "source": "default",
+   "value": 400.0
+  },
+  "cpu.threads": {
+   "source": "default",
+   "value": 6
+  },
+  "disk.free_gib": {
+   "source": "measured",
+   "value": 100.0
+  },
+  "fastrpc.cdsp": {
+   "source": "unknown",
+   "value": null
+  },
+  "fastrpc.extended_maps": {
+   "source": "unknown",
+   "value": null
+  },
+  "fastrpc.max_map_gib": {
+   "source": "unknown",
+   "value": null
+  },
+  "gpu.bw_gbs": {
+   "note": "clpeak on tb323fu's mesa-a8xx build (published, same GPU)",
+   "source": "default",
+   "value": 66.0
+  },
+  "ram.budget_gib": {
+   "note": "RAM - desktop reserve - runtime overhead (v1 rule)",
+   "source": "default",
+   "value": 8.3
+  },
+  "ram.total_gib": {
+   "source": "measured",
+   "value": 11.4
+  },
+  "storage.rand4k_gbs": {
+   "source": "measured",
+   "value": 0.458
+  },
+  "storage.seq_gbs": {
+   "source": "measured",
+   "value": 2.93
+  },
+  "vulkan.api": {
+   "source": "probed",
+   "value": "1.3.255"
+  },
+  "vulkan.device": {
+   "source": "probed",
+   "value": "llvmpipe (LLVM 17.0.6, 256 bits)"
+  },
+  "vulkan.driver": {
+   "source": "probed",
+   "value": "lavapipe"
+  },
+  "vulkan.mesa": {
+   "source": "probed",
+   "value": "24.0"
+  }
+ },
+ "kernel": "fake",
+ "name": "iceland",
+ "profile_version": 2
+}

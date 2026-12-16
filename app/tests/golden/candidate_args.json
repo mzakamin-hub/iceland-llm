@@ -1,0 +1,2696 @@
+[
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r01-llama-cpu",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r01-llama-cpu",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r01-llama-cpu",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r01-llama-cpu",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--devices",
+    "Vulkan0",
+    "--device-cache-mb",
+    "3000",
+    "--cache-mb",
+    "3000",
+    "--io-threads",
+    "4",
+    "--mtp",
+    "--draft",
+    "2"
+   ],
+   "engine": "bmoe-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--devices",
+    "Vulkan0",
+    "--device-cache-mb",
+    "3000",
+    "--cache-mb",
+    "3000",
+    "--io-threads",
+    "4",
+    "--mtp",
+    "--draft",
+    "2"
+   ],
+   "engine": "bmoe-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "6",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--devices",
+    "Vulkan0",
+    "--device-cache-mb",
+    "3000",
+    "--cache-mb",
+    "3000",
+    "--io-threads",
+    "4",
+    "--mtp",
+    "--draft",
+    "2"
+   ],
+   "engine": "bmoe-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "3",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--devices",
+    "Vulkan0",
+    "--device-cache-mb",
+    "3000",
+    "--cache-mb",
+    "3000",
+    "--io-threads",
+    "4",
+    "--mtp",
+    "--draft",
+    "2"
+   ],
+   "engine": "bmoe-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "-ngl",
+    "all",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "4500",
+    "--load-mode",
+    "dio",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "-ngl",
+    "all",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "4500",
+    "--load-mode",
+    "dio",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "-ngl",
+    "all",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "4500",
+    "--load-mode",
+    "dio",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "-ngl",
+    "all",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "4500",
+    "--load-mode",
+    "dio",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 2,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "5500",
+    "--io-threads",
+    "6",
+    "--row-stream",
+    "--row-stream-mb",
+    "128",
+    "--ngram",
+    "--draft",
+    "3"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 2,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "5500",
+    "--io-threads",
+    "6",
+    "--row-stream",
+    "--row-stream-mb",
+    "128",
+    "--ngram",
+    "--draft",
+    "3"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 2,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "6",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "5500",
+    "--io-threads",
+    "6",
+    "--row-stream",
+    "--row-stream-mb",
+    "128",
+    "--ngram",
+    "--draft",
+    "3"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r02-chain",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "3",
+    "--ctx-size",
+    "32768",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "5500",
+    "--io-threads",
+    "6",
+    "--row-stream",
+    "--row-stream-mb",
+    "128",
+    "--ngram",
+    "--draft",
+    "3"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   }
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--spec-type",
+    "ngram-simple",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "adaptive"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r03-htp",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   }
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "adaptive"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--load-mode",
+    "mmap",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--load-mode",
+    "mmap",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--load-mode",
+    "mmap",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r04-lora",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "-ngl",
+    "all",
+    "--load-mode",
+    "mmap",
+    "--lora",
+    "/nonexistent/a.gguf",
+    "--lora",
+    "/nonexistent/b.gguf",
+    "--control-vector-scaled",
+    "/nonexistent/cv.gguf:0.5",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-vk",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "bmoe-cpu cannot apply a LoRA / control vector"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r04-lora"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "bmoe-cpu cannot apply a LoRA / control vector"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r04-lora"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "bmoe-cpu cannot apply a LoRA / control vector"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r04-lora"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "error": {
+   "kind": "RecipeError",
+   "message": "bmoe-cpu cannot apply a LoRA / control vector"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r04-lora"
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--row-stream",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--row-stream",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "6",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--row-stream",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "3",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--row-stream",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--predict-prefetch",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--predict-prefetch",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "6",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--predict-prefetch",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "3",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--predict-prefetch",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "stream pread-slab needs the iceland BMoE patches"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r05-bmoe-modes"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "stream pread-slab needs the iceland BMoE patches"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r05-bmoe-modes"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "stream pread-slab needs the iceland BMoE patches"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r05-bmoe-modes"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "error": {
+   "kind": "RecipeError",
+   "message": "stream pread-slab needs the iceland BMoE patches"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r05-bmoe-modes"
+ },
+ {
+  "custom": null,
+  "index": 3,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--mtp",
+    "--draft",
+    "1"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 3,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--mtp",
+    "--draft",
+    "1"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 3,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "6",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--mtp",
+    "--draft",
+    "1"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 3,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "3",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--mtp",
+    "--draft",
+    "1"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 4,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "2",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-all"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 4,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "2",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-all"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 4,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "2",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-all"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 4,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r05-bmoe-modes",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "2",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-all"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "4",
+    "--ctx-size",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 1,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r06-mmproj",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--threads",
+    "3",
+    "--ctx-size",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--moe-stream",
+    "--overlap",
+    "--cache-mb",
+    "2000",
+    "--io-threads",
+    "4",
+    "--mmproj",
+    "/nonexistent/models/mmproj.gguf"
+   ],
+   "engine": "bmoe-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "llama-distilled-qwen4-htp: flags not pinned yet (engine state pr)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "llama-distilled-qwen4-htp: flags not pinned yet (engine state pr)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "llama-distilled-qwen4-htp: flags not pinned yet (engine state pr)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "error": {
+   "kind": "RecipeError",
+   "message": "llama-distilled-qwen4-htp: flags not pinned yet (engine state pr)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "tensorfold-vk: flags not pinned yet (engine state port)"
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "tensorfold-vk: flags not pinned yet (engine state port)"
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "tensorfold-vk: flags not pinned yet (engine state port)"
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "error": {
+   "kind": "RecipeError",
+   "message": "tensorfold-vk: flags not pinned yet (engine state port)"
+  },
+  "index": 1,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "tables on flash need load_mode mmap (llama.cpp lazy reads)"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "tables on flash need load_mode mmap (llama.cpp lazy reads)"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "tables on flash need load_mode mmap (llama.cpp lazy reads)"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "error": {
+   "kind": "RecipeError",
+   "message": "tables on flash need load_mode mmap (llama.cpp lazy reads)"
+  },
+  "index": 2,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r07-pending"
+ },
+ {
+  "custom": null,
+  "index": 3,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r07-pending",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lazy-mode",
+    "on",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 3,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r07-pending",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lazy-mode",
+    "on",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "index": 3,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r07-pending",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lazy-mode",
+    "on",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   }
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 3,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r07-pending",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "8192",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--lazy-mode",
+    "on",
+    "-ngl",
+    "all",
+    "--device",
+    "HTP0",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-htp",
+   "env": {
+    "GGML_HEXAGON_DMA64": "0",
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "adaptive"
+   }
+  }
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "model.paths is empty (download first)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r08-nopaths"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "model.paths is empty (download first)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r08-nopaths"
+ },
+ {
+  "custom": null,
+  "error": {
+   "kind": "RecipeError",
+   "message": "model.paths is empty (download first)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r08-nopaths"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "error": {
+   "kind": "RecipeError",
+   "message": "model.paths is empty (download first)"
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r08-nopaths"
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "everyday",
+  "recipe": "r09-cv-int-scale",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--control-vector-scaled",
+    "/nonexistent/x.gguf:2,/nonexistent/y.gguf:2",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "cool",
+  "recipe": "r09-cv-int-scale",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "4",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--control-vector-scaled",
+    "/nonexistent/x.gguf:2,/nonexistent/y.gguf:2",
+    "--no-mmproj",
+    "--poll",
+    "0"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": null,
+  "index": 0,
+  "port": 8766,
+  "power": "performance",
+  "recipe": "r09-cv-int-scale",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "6",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--control-vector-scaled",
+    "/nonexistent/x.gguf:2,/nonexistent/y.gguf:2",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "spin",
+   "rpc_qos": "adaptive",
+   "threads_max": 3
+  },
+  "index": 0,
+  "port": 8766,
+  "power": "custom",
+  "recipe": "r09-cv-int-scale",
+  "result": {
+   "args": [
+    "--model",
+    "/nonexistent/models/fake-model.gguf",
+    "--port",
+    "8766",
+    "--host",
+    "127.0.0.1",
+    "--jinja",
+    "--threads",
+    "3",
+    "-c",
+    "4096",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--load-mode",
+    "mmap",
+    "--control-vector-scaled",
+    "/nonexistent/x.gguf:2,/nonexistent/y.gguf:2",
+    "--no-mmproj",
+    "--poll",
+    "50"
+   ],
+   "engine": "llama-cpu",
+   "env": {}
+  }
+ }
+]

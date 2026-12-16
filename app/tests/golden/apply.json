@@ -1,0 +1,1682 @@
+[
+ {
+  "engine": "bmoe-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "bmoe-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "bmoe-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "hexpiston",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-distilled-qwen4-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
+    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_RPC_QOS": "pm"
+   },
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-htp",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {
+    "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_OPPOLL": "1",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_POWER_MODE": "burst",
+    "GGML_HEXAGON_RPC_QOS": "poll:1000"
+   },
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "cool",
+  "result": {
+   "args": [
+    "--poll",
+    "0"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "llama-vk",
+  "profile": "performance",
+  "result": {
+   "args": [
+    "--poll",
+    "50"
+   ],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "qwen4-engine",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "strata",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "strata",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "strata",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "strata",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "strata",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "strata",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "strata",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "strata",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "strata",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "strata",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "strata",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "strata",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "tarkh-cpu",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "everyday",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 6
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "cool",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 8
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 1
+  },
+  "threads": 1
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 4
+  },
+  "threads": 4
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 6
+ },
+ {
+  "engine": "tensorfold-vk",
+  "profile": "performance",
+  "result": {
+   "args": [],
+   "env": {},
+   "threads": 6
+  },
+  "threads": 8
+ }
+]

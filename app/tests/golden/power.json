@@ -1,0 +1,481 @@
+[
+ {
+  "custom": null,
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": null
+ },
+ {
+  "custom": null,
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "everyday"
+ },
+ {
+  "custom": null,
+  "knobs": {
+   "cpu_poll": 50,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "poll:1000",
+   "threads_max": 6
+  },
+  "profile": "Performance"
+ },
+ {
+  "custom": null,
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": ""
+ },
+ {
+  "custom": null,
+  "error": "unknown power profile 'turbo'",
+  "profile": "turbo"
+ },
+ {
+  "custom": null,
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_power": "sustained_high_performance",
+   "threads_max": 3
+  },
+  "knobs": {
+   "cpu_poll": 50,
+   "npu_power": "sustained_high_performance",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "poll:1000",
+   "threads_max": 3
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "threads_max": 8
+  },
+  "error": "threads_max must be 1..6 (8 spinning threads cut memory bandwidth)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "threads_max": 0
+  },
+  "error": "threads_max must be 1..6 (8 spinning threads cut memory bandwidth)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "threads_max": "4"
+  },
+  "error": "power knob threads_max must be int",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "rpc_qos": "poll:10000"
+  },
+  "error": "rpc_qos must be off, pm, adaptive or poll:<100..5000 us> (10000 is rejected by FastRPC)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "rpc_qos": "poll:100"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "poll:100",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "rpc_qos": "poll:99"
+  },
+  "error": "rpc_qos must be off, pm, adaptive or poll:<100..5000 us> (10000 is rejected by FastRPC)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "rpc_qos": "poll:"
+  },
+  "error": "rpc_qos must be off, pm, adaptive or poll:<100..5000 us> (10000 is rejected by FastRPC)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "rpc_qos": "off"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "off",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "warp": 1
+  },
+  "error": "unknown power knob 'warp'",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "hybrid:0"
+  },
+  "error": "npu_wait must be block, spin, hybrid:<1..1000 ms> or nap:<10..5000 us>",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "hybrid:1000"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "hybrid:1000",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "hybrid:1001"
+  },
+  "error": "npu_wait must be block, spin, hybrid:<1..1000 ms> or nap:<10..5000 us>",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "spin"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "spin",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "busy"
+  },
+  "error": "npu_wait must be block, spin, hybrid:<1..1000 ms> or nap:<10..5000 us>",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "cpu_poll": 101
+  },
+  "error": "cpu_poll must be 0..100",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "cpu_poll": true
+  },
+  "error": "power knob cpu_poll must be int",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "cpu_poll": 100
+  },
+  "knobs": {
+   "cpu_poll": 100,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_sleep": 1
+  },
+  "error": "power knob npu_sleep must be bool",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "base": "turbo"
+  },
+  "error": "custom base 'turbo' is not a profile",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_power": "max"
+  },
+  "error": "npu_power must be one of low_power_saver, power_saver, high_power_saver, low_balanced, balanced, high_performance, sustained_high_performance, burst",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "base": "everyday",
+   "npu_power": "low_power_saver",
+   "npu_wait": "hybrid:7"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "low_power_saver",
+   "npu_sleep": false,
+   "npu_wait": "hybrid:7",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "threads_max": 99
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "everyday"
+ },
+ {
+  "custom": {
+   "npu_wait": "nap:9"
+  },
+  "error": "npu_wait must be block, spin, hybrid:<1..1000 ms> or nap:<10..5000 us>",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "nap:10"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:10",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "nap:5000"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:5000",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "nap:5001"
+  },
+  "error": "npu_wait must be block, spin, hybrid:<1..1000 ms> or nap:<10..5000 us>",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "nap:"
+  },
+  "error": "npu_wait must be block, spin, hybrid:<1..1000 ms> or nap:<10..5000 us>",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_wait": "nap:x"
+  },
+  "error": "npu_wait must be block, spin, hybrid:<1..1000 ms> or nap:<10..5000 us>",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "base": "performance",
+   "npu_wait": "nap:300"
+  },
+  "knobs": {
+   "cpu_poll": 50,
+   "npu_power": "burst",
+   "npu_sleep": false,
+   "npu_wait": "nap:300",
+   "rpc_qos": "poll:1000",
+   "threads_max": 6
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": null,
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "balanced",
+   "npu_sleep": false,
+   "npu_wait": "nap:200",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "cool"
+ },
+ {
+  "custom": null,
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "balanced",
+   "npu_sleep": false,
+   "npu_wait": "nap:200",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "Cool"
+ },
+ {
+  "custom": {
+   "base": "cool"
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "balanced",
+   "npu_sleep": false,
+   "npu_wait": "nap:200",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "base": "cool",
+   "npu_sleep": true
+  },
+  "error": "npu_sleep with a balanced or saver NPU power mode stalls decode (~2 tok/s); turn npu_sleep off (above balanced it has no effect)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "base": "everyday",
+   "npu_sleep": true
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "burst",
+   "npu_sleep": true,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_power": "power_saver",
+   "npu_sleep": true
+  },
+  "error": "npu_sleep with a balanced or saver NPU power mode stalls decode (~2 tok/s); turn npu_sleep off (above balanced it has no effect)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_power": "low_balanced",
+   "npu_sleep": true
+  },
+  "error": "npu_sleep with a balanced or saver NPU power mode stalls decode (~2 tok/s); turn npu_sleep off (above balanced it has no effect)",
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_power": "sustained_high_performance",
+   "npu_sleep": true
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "sustained_high_performance",
+   "npu_sleep": true,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_power": "high_performance",
+   "npu_sleep": true
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "high_performance",
+   "npu_sleep": true,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ },
+ {
+  "custom": {
+   "npu_power": "balanced",
+   "npu_sleep": false
+  },
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "balanced",
+   "npu_sleep": false,
+   "npu_wait": "nap:50",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
+  "profile": "custom"
+ }
+]

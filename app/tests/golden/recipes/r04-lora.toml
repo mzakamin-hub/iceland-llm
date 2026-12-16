@@ -1,0 +1,51 @@
+[recipe]
+format = 2
+name = "r04"
+use = "coding"
+quality_floor = "near"
+
+[model]
+repo = "example/Fake-Model-GGUF"
+revision = "0000000000000000000000000000000000000000"
+files = ["fake-model.gguf"]
+sha256 = [""]
+paths = ["/nonexistent/models/fake-model.gguf"]
+quality = "near"
+mmproj = ""
+lora = ["/nonexistent/a.gguf", "/nonexistent/b.gguf"]
+control_vector = ["/nonexistent/cv.gguf"]
+control_vector_scale = 0.5
+
+[[candidate]]
+engine = "llama-htp"
+requires = ["fastrpc.cdsp", "skel:libggml-htp-v81.so"]
+prefill = "npu"
+decode = "npu"
+settings = { ctx = 8192 }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "llama-vk"
+requires = ["vulkan.turnip"]
+prefill = "gpu"
+decode = "gpu"
+settings = { ctx = 8192, spec = "mtp", draft = 2 }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "bmoe-cpu"
+requires = []
+prefill = "cpu"
+decode = "cpu"
+settings = { ctx = 8192, cache_mb = 2000 }
+estimate_tok_s = [1.0, 2.0]
+
+[guards]
+on_ac_only = false
+pause_on_ac_loss = true
+skin_c_max = 42.0
+min_mem_available_gib = 2.0
+idle_exit_min = 10
+max_swap_mib = 0
+
+[measured]

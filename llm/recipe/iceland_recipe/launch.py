@@ -64,6 +64,20 @@ def _post(url, body, timeout):
         return r.status, r.read()
 
 
+DMA_HEAP = "/dev/dma_heap/system"
+
+
+def npu_heap_ok(path=None):
+    """True when this process may allocate from the system DMA heap (group npu, udev rule 64-fastrpc-npu-dma-heap).
+    Without it rpcmem falls back to FastRPC's 32-bit window and buffers of a few hundred MiB fail."""
+    path = path or os.environ.get("ICELAND_DMA_HEAP", DMA_HEAP)
+    try:
+        os.close(os.open(path, os.O_RDWR))
+        return True
+    except OSError:
+        return False
+
+
 def wait_health(proc, port, timeout):
     t0 = time.time()
     while time.time() - t0 < timeout:
@@ -109,7 +123,9 @@ def stop(proc, grace=20):
 
 
 class Launcher:
-    def __init__(self, name, lib, conf, profile_path, db_path, port, runtime_dir, engines=None):
+    def __init__(self, name, lib, conf, profile_path, db_path, port, runtime_dir, engines=None,
+                 power_profile=None, power_custom=None):
+        self.power_profile, self.power_custom = power_profile, power_custom
         self.name, self.lib, self.conf, self.port = name, lib, conf, port
         self.engines = engines or regmod.load()
         self.prof = None
@@ -166,10 +182,17 @@ class Launcher:
                 log("skip %s: %s" % (eng.id, "; ".join(miss)))
                 return None, eng
         try:
-            eng, args, env_add = recipe2.candidate_args(doc, i, port=self.port, engines=self.engines)
+            eng, args, env_add = recipe2.candidate_args(doc, i, port=self.port, engines=self.engines,
+                                                        power_profile=self.power_profile,
+                                                        power_custom=self.power_custom)
         except recipe2.RecipeError as e:
             self.skipped.append({"engine": eng.id, "why": str(e)})
             log("skip %s: %s" % (eng.id, e))
+            return None, eng
+        if "GGML_HEXAGON_OPPOLL" in env_add and not npu_heap_ok():
+            why = "NPU memory heap %s not accessible (user not in group npu?)" % DMA_HEAP
+            self.skipped.append({"engine": eng.id, "why": why})
+            log("skip %s: %s" % (eng.id, why))
             return None, eng
         d = os.path.join(self.lib, "bin", eng.bin_dir)
         exe = os.path.join(d, eng.binary)
@@ -244,12 +267,20 @@ def main(argv=None):
     p.add_argument("--profile", default=os.path.join(home, ".cache/iceland-llm/profile.json"))
     p.add_argument("--db", default=measmod.DEFAULT_PATH)
     p.add_argument("--port", type=int, default=int(os.environ.get("ENGINE_PORT", "8765")))
+    p.add_argument("--power", default=os.environ.get("ICELAND_LLM_POWER", "everyday"),
+                   help="everyday (default), performance or custom")
+    p.add_argument("--power-custom", default=None, help="JSON file with the custom knobs (and base)")
     p.add_argument("--runtime-dir", default=os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
     a = p.parse_args(argv)
     if not all(c.isalnum() or c in "._+-" for c in a.name):
         log("bad recipe name")
         return 2
-    return Launcher(a.name, a.lib, a.conf, a.profile, a.db, a.port, a.runtime_dir).run()
+    custom = None
+    if a.power_custom:
+        with open(a.power_custom, encoding="utf-8") as f:
+            custom = json.load(f)
+    return Launcher(a.name, a.lib, a.conf, a.profile, a.db, a.port, a.runtime_dir,
+                    power_profile=a.power, power_custom=custom).run()
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ import datetime
 import re
 
 from . import compat, optimize, plan as v1plan, recipe as r1, registry as regmod
+from . import power as powermod
 
 FORMAT = 2
 TOOL = "iceland-recipe 0.2"
@@ -185,7 +186,7 @@ def validate(doc, engines=None):
 
 # --- engine command lines ---------------------------------------------------------------------------------------
 
-def candidate_args(doc, index, port=8765, engines=None):
+def candidate_args(doc, index, port=8765, engines=None, power_profile=None, power_custom=None):
     """-> (engine, args, env) for candidate `index` (0-based). Raises RecipeError when the engine's flags are
     not pinned yet (pr / port engines) or the model is not downloaded."""
     engines = engines or regmod.load()
@@ -201,7 +202,9 @@ def candidate_args(doc, index, port=8765, engines=None):
     a = [F["model"], paths[0], F["port"], str(port)]
     if eng.binary == "llama-server":
         a += ["--host", "127.0.0.1", "--jinja"]
-    a += [F["threads"], str(s.get("threads", 6)), F["ctx"], str(s["ctx"])]
+    knobs = powermod.resolve(power_profile, power_custom)
+    threads, p_args, p_env = powermod.apply(eng, s.get("threads", 6), knobs)
+    a += [F["threads"], str(threads), F["ctx"], str(s["ctx"])]
     kv = s.get("kv", "f16")
     a += [F["kv"], kv, F["kv_v"], kv]
     if eng.id == "bmoe-cpu":
@@ -259,7 +262,9 @@ def candidate_args(doc, index, port=8765, engines=None):
             a.append("--no-mmproj")
     if doc["model"].get("mmproj"):
         a += [F["mmproj"], doc["model"]["mmproj"]]
-    return eng, a, dict(eng.env)
+    env = dict(eng.env)
+    env.update(p_env)
+    return eng, a + p_args, env
 
 
 def from_v1(doc):

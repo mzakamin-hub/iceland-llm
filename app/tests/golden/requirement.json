@@ -1,0 +1,182 @@
+[
+ {
+  "name": "bad req!",
+  "profile": "plain",
+  "status": "unknown",
+  "why": "bad requirement 'bad req!'"
+ },
+ {
+  "name": "fastrpc.cdsp",
+  "profile": "plain",
+  "status": "ok",
+  "why": "fastrpc.cdsp"
+ },
+ {
+  "name": "fastrpc.extended_maps",
+  "profile": "plain",
+  "status": "missing",
+  "why": "no extended maps on this boot (F5 boot needed)"
+ },
+ {
+  "name": "nothing.here",
+  "profile": "plain",
+  "status": "unknown",
+  "why": "nothing.here not probed"
+ },
+ {
+  "name": "skel:distilled-qwen4",
+  "profile": "plain",
+  "status": "missing",
+  "why": "skel distilled-qwen4 not installed (local SDK build)"
+ },
+ {
+  "name": "skel:hexpiston",
+  "profile": "plain",
+  "status": "missing",
+  "why": "skel hexpiston not installed (local SDK build)"
+ },
+ {
+  "name": "skel:libggml-htp-v81.so",
+  "profile": "plain",
+  "status": "ok",
+  "why": "skel:libggml-htp-v81.so"
+ },
+ {
+  "name": "vulkan.turnip",
+  "profile": "plain",
+  "status": "ok",
+  "why": "turnip Mesa 26.2"
+ },
+ {
+  "name": "vulkan.turnip>=25.0",
+  "profile": "plain",
+  "status": "ok",
+  "why": "turnip Mesa 26.2"
+ },
+ {
+  "name": "vulkan.turnip>=99",
+  "profile": "plain",
+  "status": "missing",
+  "why": "turnip Mesa 26.2 < 99"
+ },
+ {
+  "name": "bad req!",
+  "profile": "f5",
+  "status": "unknown",
+  "why": "bad requirement 'bad req!'"
+ },
+ {
+  "name": "fastrpc.cdsp",
+  "profile": "f5",
+  "status": "ok",
+  "why": "fastrpc.cdsp"
+ },
+ {
+  "name": "fastrpc.extended_maps",
+  "profile": "f5",
+  "status": "ok",
+  "why": "fastrpc.extended_maps"
+ },
+ {
+  "name": "nothing.here",
+  "profile": "f5",
+  "status": "unknown",
+  "why": "nothing.here not probed"
+ },
+ {
+  "name": "skel:distilled-qwen4",
+  "profile": "f5",
+  "status": "ok",
+  "why": "skel:distilled-qwen4"
+ },
+ {
+  "name": "skel:hexpiston",
+  "profile": "f5",
+  "status": "ok",
+  "why": "skel:hexpiston"
+ },
+ {
+  "name": "skel:libggml-htp-v81.so",
+  "profile": "f5",
+  "status": "ok",
+  "why": "skel:libggml-htp-v81.so"
+ },
+ {
+  "name": "vulkan.turnip",
+  "profile": "f5",
+  "status": "ok",
+  "why": "turnip Mesa 26.2"
+ },
+ {
+  "name": "vulkan.turnip>=25.0",
+  "profile": "f5",
+  "status": "ok",
+  "why": "turnip Mesa 26.2"
+ },
+ {
+  "name": "vulkan.turnip>=99",
+  "profile": "f5",
+  "status": "missing",
+  "why": "turnip Mesa 26.2 < 99"
+ },
+ {
+  "name": "bad req!",
+  "profile": "no-turnip",
+  "status": "unknown",
+  "why": "bad requirement 'bad req!'"
+ },
+ {
+  "name": "fastrpc.cdsp",
+  "profile": "no-turnip",
+  "status": "unknown",
+  "why": "fastrpc.cdsp not probed: run fastrpc_test"
+ },
+ {
+  "name": "fastrpc.extended_maps",
+  "profile": "no-turnip",
+  "status": "unknown",
+  "why": "fastrpc.extended_maps not probed: run the S2.4 mapping probe"
+ },
+ {
+  "name": "nothing.here",
+  "profile": "no-turnip",
+  "status": "unknown",
+  "why": "nothing.here not probed"
+ },
+ {
+  "name": "skel:distilled-qwen4",
+  "profile": "no-turnip",
+  "status": "unknown",
+  "why": "skel:distilled-qwen4 not probed: the skel is built locally with the Hexagon SDK"
+ },
+ {
+  "name": "skel:hexpiston",
+  "profile": "no-turnip",
+  "status": "unknown",
+  "why": "skel:hexpiston not probed: the skel is built locally with the Hexagon SDK"
+ },
+ {
+  "name": "skel:libggml-htp-v81.so",
+  "profile": "no-turnip",
+  "status": "unknown",
+  "why": "skel:libggml-htp-v81.so not probed: the skel is built locally with the Hexagon SDK"
+ },
+ {
+  "name": "vulkan.turnip",
+  "profile": "no-turnip",
+  "status": "missing",
+  "why": "Vulkan driver is lavapipe, not turnip"
+ },
+ {
+  "name": "vulkan.turnip>=25.0",
+  "profile": "no-turnip",
+  "status": "missing",
+  "why": "Vulkan driver is lavapipe, not turnip"
+ },
+ {
+  "name": "vulkan.turnip>=99",
+  "profile": "no-turnip",
+  "status": "missing",
+  "why": "Vulkan driver is lavapipe, not turnip"
+ }
+]

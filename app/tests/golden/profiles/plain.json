@@ -1,0 +1,97 @@
+{
+ "boot_id": "fake-plain",
+ "created": 1797363348,
+ "desc": "OnePlus Pad 4 (SM8850), Arch Linux ARM + KDE Plasma, mainline kernel",
+ "fields": {
+  "cpu.bw_gbs": {
+   "source": "default",
+   "value": 35.0
+  },
+  "cpu.prefill_gflops": {
+   "source": "default",
+   "value": 400.0
+  },
+  "cpu.threads": {
+   "source": "default",
+   "value": 6
+  },
+  "disk.free_gib": {
+   "source": "measured",
+   "value": 100.0
+  },
+  "fastrpc.cdsp": {
+   "source": "probed",
+   "value": true
+  },
+  "fastrpc.extended_maps": {
+   "note": "map",
+   "source": "probed",
+   "value": false
+  },
+  "fastrpc.max_map_gib": {
+   "source": "probed",
+   "value": 0.0
+  },
+  "gpu.bw_gbs": {
+   "note": "clpeak on tb323fu's mesa-a8xx build (published, same GPU)",
+   "source": "default",
+   "value": 66.0
+  },
+  "npu.hvx": {
+   "source": "probed",
+   "value": true
+  },
+  "npu.vtcm_kib": {
+   "source": "probed",
+   "value": 8192
+  },
+  "ram.budget_gib": {
+   "note": "RAM - desktop reserve - runtime overhead (v1 rule)",
+   "source": "default",
+   "value": 8.3
+  },
+  "ram.total_gib": {
+   "source": "measured",
+   "value": 11.4
+  },
+  "skel:distilled-qwen4": {
+   "source": "probed",
+   "value": false
+  },
+  "skel:hexpiston": {
+   "source": "probed",
+   "value": false
+  },
+  "skel:libggml-htp-v81.so": {
+   "source": "probed",
+   "value": true
+  },
+  "storage.rand4k_gbs": {
+   "source": "measured",
+   "value": 0.458
+  },
+  "storage.seq_gbs": {
+   "source": "measured",
+   "value": 2.93
+  },
+  "vulkan.api": {
+   "source": "probed",
+   "value": "1.4.335"
+  },
+  "vulkan.device": {
+   "source": "probed",
+   "value": "Turnip Adreno (TM) 840"
+  },
+  "vulkan.driver": {
+   "source": "probed",
+   "value": "turnip"
+  },
+  "vulkan.mesa": {
+   "source": "probed",
+   "value": "26.2"
+  }
+ },
+ "kernel": "fake",
+ "name": "iceland",
+ "profile_version": 2
+}

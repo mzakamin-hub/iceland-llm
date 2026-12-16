@@ -1,0 +1,92 @@
+[recipe]
+format = 2
+name = "v01"
+use = "chess"
+quality_floor = "lossy"
+
+[model]
+repo = "example/Fake-Model-GGUF"
+revision = "0000000000000000000000000000000000000000"
+files = ["fake-model.gguf"]
+sha256 = [""]
+paths = ["/nonexistent/models/fake-model.gguf"]
+quality = "near"
+mmproj = ""
+
+[[candidate]]
+engine = "nope"
+settings = { ctx = 4096 }
+
+[[candidate]]
+engine = "llama-cpu"
+requires = []
+prefill = "cpu"
+decode = "cpu"
+settings = { ctx = 4096, warp = 1 }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "llama-cpu"
+requires = []
+prefill = "cpu"
+decode = "cpu"
+settings = { ctx = "big" }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "llama-cpu"
+requires = []
+prefill = "cpu"
+decode = "cpu"
+settings = { ctx = 100, kv = "q4_0", tables = "disk", spec = "dflash2", load_mode = "zip" }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "bmoe-cpu"
+requires = ["x"]
+prefill = "cpu"
+decode = "cpu"
+settings = { ctx = 4096, stream = "hot-bias", cache_mb = 1000 }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "llama-vk"
+requires = ["vulkan.turnip"]
+prefill = "gpu"
+decode = "gpu"
+settings = { ctx = 4096, stream = "bogus", cpu_moe = 1 }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "llama-vk"
+requires = ["vulkan.turnip"]
+prefill = "gpu"
+decode = "gpu"
+settings = { ctx = 4096, stream = "bogus" }
+estimate_tok_s = [1.0]
+
+[[candidate]]
+engine = "llama-htp"
+requires = ["fastrpc.cdsp", "skel:libggml-htp-v81.so"]
+prefill = "npu"
+decode = "npu"
+settings = { ctx = 200000, kv = "q5_1" }
+estimate_tok_s = [1.0, 2.0]
+
+[[candidate]]
+engine = "llama-htp"
+requires = ["fastrpc.cdsp", "skel:libggml-htp-v81.so"]
+prefill = "npu"
+decode = "npu"
+settings = { ctx = 4096, spec = "mtp" }
+estimate_tok_s = [1.0, 2.0]
+
+[guards]
+on_ac_only = false
+pause_on_ac_loss = true
+skin_c_max = 50.0
+min_mem_available_gib = 0.5
+idle_exit_min = 10
+max_swap_mib = 512
+
+[measured]

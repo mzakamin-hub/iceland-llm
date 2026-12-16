@@ -1,0 +1,84 @@
+[
+ {
+  "errors": [],
+  "recipe": "r01-llama-cpu"
+ },
+ {
+  "errors": [],
+  "recipe": "r02-chain"
+ },
+ {
+  "errors": [],
+  "recipe": "r03-htp"
+ },
+ {
+  "errors": [],
+  "recipe": "r04-lora"
+ },
+ {
+  "errors": [],
+  "recipe": "r05-bmoe-modes"
+ },
+ {
+  "errors": [],
+  "recipe": "r06-mmproj"
+ },
+ {
+  "errors": [],
+  "recipe": "r07-pending"
+ },
+ {
+  "errors": [],
+  "recipe": "r08-nopaths"
+ },
+ {
+  "errors": [],
+  "recipe": "r09-cv-int-scale"
+ },
+ {
+  "errors": [
+   "recipe.use 'chess' unknown",
+   "recipe.quality_floor 'lossy' not allowed as a default",
+   "candidate 1: engine 'nope' not in the registry",
+   "candidate 2: setting warp unknown",
+   "candidate 3: setting ctx has type str",
+   "candidate 4: ctx outside 256..1048576",
+   "candidate 4: tables 'disk' unknown (flash / ram)",
+   "candidate 4: spec 'dflash2' not supported by llama-cpu",
+   "candidate 4: load_mode 'zip' unknown",
+   "candidate 5: requires differ from the registry",
+   "candidate 5: lossy stream hot-bias is never a recipe default",
+   "candidate 5: bmoe-server refuses a cache under 1500 MiB",
+   "candidate 6: setting cpu_moe has type int",
+   "candidate 7: stream 'bogus' unknown",
+   "candidate 7: estimate_tok_s must be [low, high]",
+   "candidate 8: ctx outside 256..131072",
+   "candidate 8: kv 'q5_1' unknown",
+   "candidate 9: spec 'mtp' not supported by llama-htp",
+   "guards.max_swap_mib must be 0",
+   "guards.skin_c_max above 45 C",
+   "guards.min_mem_available_gib below 1 GiB"
+  ],
+  "recipe": "v01-many-errors"
+ },
+ {
+  "errors": [
+   "model quality near is below the floor lossless",
+   "candidate 1: lossless floor needs kv f16",
+   "candidate 2: lossless floor needs kv f16",
+   "candidate 2: kv q4_0 is below the lossless floor"
+  ],
+  "recipe": "v02-lossless"
+ },
+ {
+  "errors": [],
+  "recipe": "v03-long-q4"
+ },
+ {
+  "errors": [
+   "recipe.format must be 2",
+   "recipe.name missing"
+  ],
+  "recipe": "v04-format1"
+ }
+]

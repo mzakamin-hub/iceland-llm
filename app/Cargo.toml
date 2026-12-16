@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/iceland-llm-core", "crates/iceland-llm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+publish = false
+
+[workspace.dependencies]
+# Few, well-known, permissively licensed crates (MIT OR Apache-2.0); see README.md
+serde_json = "1"
+toml = "1"
+httparse = "1"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+# keep unwinding: a panic in one proxy connection thread must not take the engine down
+panic = "unwind"

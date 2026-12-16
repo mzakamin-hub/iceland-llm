@@ -1,0 +1,6 @@
+# Cross build for the tablet (Arch Linux ARM, glibc): the same toolchain as sh/aarch64-toolchain.cmake,
+# clang 22 + lld with Ubuntu's aarch64-linux-gnu gcc 13 runtime (glibc 2.39, older than Arch ARM's).
+#   cargo build --release --target aarch64-unknown-linux-gnu
+[target.aarch64-unknown-linux-gnu]
+linker = "clang-22"
+rustflags = ["-C", "link-arg=--target=aarch64-linux-gnu", "-C", "link-arg=-fuse-ld=lld"]
