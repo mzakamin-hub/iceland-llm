@@ -8,17 +8,17 @@
 //!   - Measured on the tablet (E1-E3, 15 Dec, 10-min chat): everyday 27.0 tok/s, shell max 28 C, gear 0; the old
 //!     spin-wait profile 26.7 tok/s, shell 33 C, gear 3. A balanced-class NPU mode together with DSP sleep stalls
 //!     decode at ~2 tok/s, so [`check`] refuses that pair.
-//!   - NPU host thread naps instead of spin-waiting: it polls without blocking and sleeps between empty polls
-//!     (`GGML_HEXAGON_OPPOLL=1` + `GGML_HEXAGON_OPPOLL_NAP_US`, iceland patch). The upstream default spins up to
-//!     50 ms. A fully blocking wait (OPPOLL=0) measured 2.0 tok/s instead of 27.6 on our FastRPC (E1), so "block"
-//!     stays available but is not a default;
-//!   - NPU power mode stays "burst" (the upstream default): with the CPU no longer spinning it measured cooler
-//!     than the old default at the same speed; "balanced" costs ~28 % decode and is the "cool" profile;
+//!   - NPU host thread blocks instead of spin-waiting (`GGML_HEXAGON_OPPOLL=0`). The upstream default spins up
+//!     to 50 ms. K1221 (21 Dec, Qwen3-4B Q4_0, llama.cpp 20dfac5 + iceland patch): spin 27.9 tok/s at 13 % CPU and
+//!     NSP 95 C, block 27.3 tok/s at 3 % CPU and NSP 79 C. On the older engine (b344b48) a blocking wait gave
+//!     2.0 tok/s (E1), so "block" needs the 21 Dec engine build or newer;
+//!   - NPU power mode stays "burst" (the upstream default): with the CPU no longer spinning it is the fastest
+//!     mode at a moderate temperature;
 //!   - at most 4 CPU threads, and the CPU threadpool does not spin (llama.cpp `--poll 0`).
 //!
 //! Cool
-//!   - the coolest measured setting (E3: 19.6 tok/s, shell 25 C, ~0.9 W) for long sessions or low battery:
-//!     nap:200, "balanced", no DSP sleep.
+//!   - for long sessions: block + "high_performance" (K1221: 24.1 tok/s, -12 %, NSP 68 C), no DSP sleep.
+//!     "balanced" (20.1 tok/s, -27 %) stays available through Custom.
 //!
 //! Performance
 //!   - "burst", up to 6 CPU threads (never 8: spinning threads on all cores cut memory bandwidth), CPU poll 50,
@@ -136,17 +136,17 @@ pub fn profile(name: &str) -> Option<Knobs> {
         "everyday" => Some(Knobs {
             threads_max: 4,
             cpu_poll: 0,
-            npu_wait: "nap:50".into(),
+            npu_wait: "block".into(),
             npu_power: "burst".into(),
             npu_sleep: false,
             rpc_qos: "pm".into(),
         }),
-        // the coolest measured setting (E3: 19.6 tok/s, shell 25 C, ~0.9 W) for long sessions or low battery
+        // long sessions (K1221, 21 Dec: 24.1 tok/s and NSP 68 C, against burst 27.3 tok/s and 79 C)
         "cool" => Some(Knobs {
             threads_max: 4,
             cpu_poll: 0,
-            npu_wait: "nap:200".into(),
-            npu_power: "balanced".into(),
+            npu_wait: "block".into(),
+            npu_power: "high_performance".into(),
             npu_sleep: false,
             rpc_qos: "pm".into(),
         }),
@@ -300,10 +300,19 @@ mod tests {
         let a = apply(e.get("llama-htp").unwrap(), 6, &k);
         assert_eq!(a.threads, 4);
         assert_eq!(a.args, vec!["--poll", "0"]);
-        assert_eq!(a.env["GGML_HEXAGON_OPPOLL"], "1");
-        assert_eq!(a.env["GGML_HEXAGON_OPPOLL_NAP_US"], "50");
+        assert_eq!(a.env["GGML_HEXAGON_OPPOLL"], "0");
+        assert_eq!(a.env["GGML_HEXAGON_OPPOLL_NAP_US"], "0");
         assert_eq!(a.env["GGML_HEXAGON_POWER_MODE"], "burst");
         assert_eq!(a.env["GGML_HEXAGON_HTP_SLEEP"], "0");
+    }
+
+    #[test]
+    fn test_cool_blocks_at_high_performance() {
+        let e = eng();
+        let a = apply(e.get("llama-htp").unwrap(), 6, &resolve(Some("cool"), None).unwrap());
+        assert_eq!((a.threads, a.args.clone()), (4, vec!["--poll".to_string(), "0".to_string()]));
+        assert_eq!(a.env["GGML_HEXAGON_OPPOLL"], "0");
+        assert_eq!(a.env["GGML_HEXAGON_POWER_MODE"], "high_performance");
     }
 
     #[test]
@@ -355,9 +364,15 @@ mod tests {
         let sleep_on = |base: &str| {
             table(&[("base", Value::String(base.into())), ("npu_sleep", Value::Boolean(true))])
         };
-        assert!(resolve(Some("custom"), Some(&sleep_on("cool"))).is_err());
+        let balanced_sleep = table(&[
+            ("base", Value::String("cool".into())),
+            ("npu_power", Value::String("balanced".into())),
+            ("npu_sleep", Value::Boolean(true)),
+        ]);
+        assert!(resolve(Some("custom"), Some(&balanced_sleep)).is_err());
+        assert!(resolve(Some("custom"), Some(&sleep_on("cool"))).unwrap().npu_sleep);
         assert!(resolve(Some("custom"), Some(&sleep_on("everyday"))).unwrap().npu_sleep);
-        assert_eq!(resolve(Some("cool"), None).unwrap().npu_power, "balanced");
+        assert_eq!(resolve(Some("cool"), None).unwrap().npu_power, "high_performance");
     }
 
     #[test]

@@ -284,6 +284,7 @@ lora = "--lora"
 control_vector = "--control-vector-scaled"
 [engine.env]
 GGML_HEXAGON_DMA64 = "0"
+GGML_HEXAGON_MM_SELECT = "2"
 [engine.published]
 points = [
   { tok_s = 13.6, cache_gib = 0.0, storage_gbs = 4.42, quant = "Q4_0", model = "qwen3-8b", active_gib = 4.3 },
@@ -300,7 +301,7 @@ spec = "MTP heads not offloaded to HTP at our pin"
 limits = "VTCM / session memory: 128K is the planning limit"
 flags = "tests/data/flags/llama-server-help.txt"
 requires = "tb323fu-linux docs: unsigned PD + GGML_HEXAGON_DMA64=0 on unpatched FastRPC; skel built with the Hexagon SDK, never shipped"
-env = "tb323fu-linux performance.md"
+env = "tb323fu-linux performance.md; MM_SELECT=2 (FP16 HMX): K1221 21 Dec, W8A8 (3, upstream default) KLD 0.016 / max 4.2 vs CPU, FP16 0.0011 / 0.042"
 
 [[engine]]
 id = "llama-distilled-qwen4-htp"

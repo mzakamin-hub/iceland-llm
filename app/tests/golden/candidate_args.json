@@ -648,8 +648,9 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
-    "GGML_HEXAGON_OPPOLL": "1",
-    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_MM_SELECT": "2",
+    "GGML_HEXAGON_OPPOLL": "0",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
     "GGML_HEXAGON_POWER_MODE": "burst",
     "GGML_HEXAGON_RPC_QOS": "pm"
    }
@@ -692,9 +693,10 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
-    "GGML_HEXAGON_OPPOLL": "1",
-    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
-    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_MM_SELECT": "2",
+    "GGML_HEXAGON_OPPOLL": "0",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
+    "GGML_HEXAGON_POWER_MODE": "high_performance",
     "GGML_HEXAGON_RPC_QOS": "pm"
    }
   }
@@ -736,6 +738,7 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_MM_SELECT": "2",
     "GGML_HEXAGON_OPPOLL": "1",
     "GGML_HEXAGON_OPPOLL_NAP_US": "50",
     "GGML_HEXAGON_POWER_MODE": "burst",
@@ -785,6 +788,7 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_MM_SELECT": "2",
     "GGML_HEXAGON_OPPOLL": "1",
     "GGML_HEXAGON_OPPOLL_NAP_US": "0",
     "GGML_HEXAGON_POWER_MODE": "burst",
@@ -974,8 +978,9 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
-    "GGML_HEXAGON_OPPOLL": "1",
-    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_MM_SELECT": "2",
+    "GGML_HEXAGON_OPPOLL": "0",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
     "GGML_HEXAGON_POWER_MODE": "burst",
     "GGML_HEXAGON_RPC_QOS": "pm"
    }
@@ -1018,9 +1023,10 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
-    "GGML_HEXAGON_OPPOLL": "1",
-    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
-    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_MM_SELECT": "2",
+    "GGML_HEXAGON_OPPOLL": "0",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
+    "GGML_HEXAGON_POWER_MODE": "high_performance",
     "GGML_HEXAGON_RPC_QOS": "pm"
    }
   }
@@ -1062,6 +1068,7 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_MM_SELECT": "2",
     "GGML_HEXAGON_OPPOLL": "1",
     "GGML_HEXAGON_OPPOLL_NAP_US": "50",
     "GGML_HEXAGON_POWER_MODE": "burst",
@@ -1111,6 +1118,7 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_MM_SELECT": "2",
     "GGML_HEXAGON_OPPOLL": "1",
     "GGML_HEXAGON_OPPOLL_NAP_US": "0",
     "GGML_HEXAGON_POWER_MODE": "burst",
@@ -2355,8 +2363,9 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
-    "GGML_HEXAGON_OPPOLL": "1",
-    "GGML_HEXAGON_OPPOLL_NAP_US": "50",
+    "GGML_HEXAGON_MM_SELECT": "2",
+    "GGML_HEXAGON_OPPOLL": "0",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
     "GGML_HEXAGON_POWER_MODE": "burst",
     "GGML_HEXAGON_RPC_QOS": "pm"
    }
@@ -2399,9 +2408,10 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
-    "GGML_HEXAGON_OPPOLL": "1",
-    "GGML_HEXAGON_OPPOLL_NAP_US": "200",
-    "GGML_HEXAGON_POWER_MODE": "balanced",
+    "GGML_HEXAGON_MM_SELECT": "2",
+    "GGML_HEXAGON_OPPOLL": "0",
+    "GGML_HEXAGON_OPPOLL_NAP_US": "0",
+    "GGML_HEXAGON_POWER_MODE": "high_performance",
     "GGML_HEXAGON_RPC_QOS": "pm"
    }
   }
@@ -2443,6 +2453,7 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_MM_SELECT": "2",
     "GGML_HEXAGON_OPPOLL": "1",
     "GGML_HEXAGON_OPPOLL_NAP_US": "50",
     "GGML_HEXAGON_POWER_MODE": "burst",
@@ -2492,6 +2503,7 @@
    "env": {
     "GGML_HEXAGON_DMA64": "0",
     "GGML_HEXAGON_HTP_SLEEP": "0",
+    "GGML_HEXAGON_MM_SELECT": "2",
     "GGML_HEXAGON_OPPOLL": "1",
     "GGML_HEXAGON_OPPOLL_NAP_US": "0",
     "GGML_HEXAGON_POWER_MODE": "burst",

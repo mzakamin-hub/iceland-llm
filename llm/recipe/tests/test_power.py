@@ -25,10 +25,20 @@ class PowerProfiles(unittest.TestCase):
         t, args, env = power.apply(ENG["llama-htp"], 6, k)
         self.assertEqual(t, 4)
         self.assertEqual(args, ["--poll", "0"])
-        self.assertEqual(env["GGML_HEXAGON_OPPOLL"], "1")
-        self.assertEqual(env["GGML_HEXAGON_OPPOLL_NAP_US"], "50")
+        self.assertEqual(env["GGML_HEXAGON_OPPOLL"], "0")
+        self.assertEqual(env["GGML_HEXAGON_OPPOLL_NAP_US"], "0")
         self.assertEqual(env["GGML_HEXAGON_POWER_MODE"], "burst")
         self.assertEqual(env["GGML_HEXAGON_HTP_SLEEP"], "0")
+
+    def test_cool_blocks_at_high_performance(self):
+        t, args, env = power.apply(ENG["llama-htp"], 6, power.resolve("cool"))
+        self.assertEqual((t, args), (4, ["--poll", "0"]))
+        self.assertEqual(env["GGML_HEXAGON_OPPOLL"], "0")
+        self.assertEqual(env["GGML_HEXAGON_POWER_MODE"], "high_performance")
+
+    def test_npu_engine_uses_fp16_hmx(self):
+        # K1221: MM_SELECT=3 (W8A8) mean KLD 0.016 / max 4.2 vs CPU, MM_SELECT=2 (FP16 HMX) 0.0011 / 0.042
+        self.assertEqual(ENG["llama-htp"].env["GGML_HEXAGON_MM_SELECT"], "2")
 
     def test_performance_naps_on_the_npu(self):
         # E4: the NPU spin-wait gave <= 1.4 % prefill and 0 % decode, so performance naps too
@@ -58,9 +68,9 @@ class PowerProfiles(unittest.TestCase):
             power.resolve("turbo")
         # balanced-class NPU mode + DSP sleep stalls decode (E1/E2b): refused; burst + sleep is allowed (no effect)
         with self.assertRaises(power.PowerError):
-            power.resolve("custom", {"base": "cool", "npu_sleep": True})
+            power.resolve("custom", {"base": "cool", "npu_power": "balanced", "npu_sleep": True})
         self.assertTrue(power.resolve("custom", {"base": "everyday", "npu_sleep": True})["npu_sleep"])
-        self.assertEqual(power.resolve("cool")["npu_power"], "balanced")
+        self.assertEqual(power.resolve("cool")["npu_power"], "high_performance")
 
     def test_candidate_args_carry_the_profile(self):
         doc = {"candidate": [{"engine": "llama-cpu", "settings": {"ctx": 4096, "threads": 6, "kv": "f16"}}],

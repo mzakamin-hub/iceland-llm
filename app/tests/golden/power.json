@@ -5,7 +5,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -17,7 +17,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -41,7 +41,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -58,7 +58,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -116,7 +116,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "poll:100",
    "threads_max": 4
   },
@@ -144,7 +144,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "off",
    "threads_max": 4
   },
@@ -228,7 +228,7 @@
    "cpu_poll": 100,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -279,7 +279,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -360,9 +360,9 @@
   "custom": null,
   "knobs": {
    "cpu_poll": 0,
-   "npu_power": "balanced",
+   "npu_power": "high_performance",
    "npu_sleep": false,
-   "npu_wait": "nap:200",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -372,9 +372,9 @@
   "custom": null,
   "knobs": {
    "cpu_poll": 0,
-   "npu_power": "balanced",
+   "npu_power": "high_performance",
    "npu_sleep": false,
-   "npu_wait": "nap:200",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -386,9 +386,9 @@
   },
   "knobs": {
    "cpu_poll": 0,
-   "npu_power": "balanced",
+   "npu_power": "high_performance",
    "npu_sleep": false,
-   "npu_wait": "nap:200",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -399,7 +399,14 @@
    "base": "cool",
    "npu_sleep": true
   },
-  "error": "npu_sleep with a balanced or saver NPU power mode stalls decode (~2 tok/s); turn npu_sleep off (above balanced it has no effect)",
+  "knobs": {
+   "cpu_poll": 0,
+   "npu_power": "high_performance",
+   "npu_sleep": true,
+   "npu_wait": "block",
+   "rpc_qos": "pm",
+   "threads_max": 4
+  },
   "profile": "custom"
  },
  {
@@ -411,7 +418,7 @@
    "cpu_poll": 0,
    "npu_power": "burst",
    "npu_sleep": true,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -442,7 +449,7 @@
    "cpu_poll": 0,
    "npu_power": "sustained_high_performance",
    "npu_sleep": true,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -457,7 +464,7 @@
    "cpu_poll": 0,
    "npu_power": "high_performance",
    "npu_sleep": true,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },
@@ -472,7 +479,7 @@
    "cpu_poll": 0,
    "npu_power": "balanced",
    "npu_sleep": false,
-   "npu_wait": "nap:50",
+   "npu_wait": "block",
    "rpc_qos": "pm",
    "threads_max": 4
   },

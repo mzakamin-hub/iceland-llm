@@ -8,13 +8,16 @@ Everyday
   - Measured on the tablet (E1-E3, 15 Dec, 10-min chat): everyday 27.0 tok/s, shell max 28 C, gear 0; the old
     spin-wait profile 26.7 tok/s, shell 33 C, gear 3. A balanced-class NPU mode together with DSP sleep stalls decode
     at ~2 tok/s, so check() refuses that pair.
-  - NPU host thread naps instead of spin-waiting: it polls without blocking and sleeps 200 us between empty polls
-    (GGML_HEXAGON_OPPOLL=1 + GGML_HEXAGON_OPPOLL_NAP_US, iceland patch). The upstream default spins up to 50 ms, i.e.
-    through every decode step. A fully blocking wait (OPPOLL=0) was measured at 2.0 tok/s instead of 27.6 on our
-    FastRPC (E1, 15 Dec), so "block" stays available but is not a default;
-  - NPU power mode stays "burst" (the upstream default): with the CPU no longer spinning it measured cooler than
-    the old default at the same speed; "balanced" costs ~28 % decode and is the "cool" profile;
+  - NPU host thread blocks instead of spin-waiting (GGML_HEXAGON_OPPOLL=0). The upstream default spins up to 50 ms,
+    i.e. through every decode step. K1221 (21 Dec, Qwen3-4B Q4_0, llama.cpp 20dfac5 + iceland patch): spin 27.9 tok/s
+    at 13 % CPU and NSP 95 C, block 27.3 tok/s at 3 % CPU and NSP 79 C. On the older engine (b344b48) a blocking
+    wait gave 2.0 tok/s (E1, 15 Dec), so "block" needs the 21 Dec engine build or newer;
+  - NPU power mode stays "burst" (the upstream default): with the CPU no longer spinning it is the fastest mode at
+    a moderate temperature;
   - at most 4 CPU threads, and the CPU threadpool does not spin (llama.cpp --poll 0).
+Cool
+  - for long sessions: block + "high_performance" (K1221: 24.1 tok/s, -12 %, NSP 68 C). "balanced" (20.1 tok/s,
+    -27 %) stays available through Custom.
 Performance
   - the upstream behaviour: spin budget, "burst", up to 6 CPU threads (never 8: spinning threads on all cores cut
     memory bandwidth), FastRPC poll QoS 1000 us for the lowest NPU round trip.
@@ -37,9 +40,9 @@ KNOBS = {
 }
 
 PROFILES = {
-    "everyday": {"threads_max": 4, "cpu_poll": 0, "npu_wait": "nap:50", "npu_power": "burst", "npu_sleep": False, "rpc_qos": "pm"},
-    # cool: the coolest measured setting (E3: 19.6 tok/s, shell 25 C, ~0.9 W) for long sessions or low battery
-    "cool": {"threads_max": 4, "cpu_poll": 0, "npu_wait": "nap:200", "npu_power": "balanced", "npu_sleep": False, "rpc_qos": "pm"},
+    "everyday": {"threads_max": 4, "cpu_poll": 0, "npu_wait": "block", "npu_power": "burst", "npu_sleep": False, "rpc_qos": "pm"},
+    # cool: long sessions (K1221, 21 Dec: 24.1 tok/s and NSP 68 C, against burst 27.3 tok/s and 79 C)
+    "cool": {"threads_max": 4, "cpu_poll": 0, "npu_wait": "block", "npu_power": "high_performance", "npu_sleep": False, "rpc_qos": "pm"},
     # performance: E4 (15 Dec) showed the NPU spin-wait gains <= 1.4 % prefill and 0 % decode, so it naps too;
     # cpu_poll 50 stays for the CPU-only engine (24.1 vs 22.7 tok/s)
     "performance": {"threads_max": 6, "cpu_poll": 50, "npu_wait": "nap:50", "npu_power": "burst",

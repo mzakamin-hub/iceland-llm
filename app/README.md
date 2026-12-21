@@ -96,8 +96,8 @@ Exactly the knobs, names and limits of `power.py`:
 
 | Profile | Threads | `--poll` | NPU wait | NPU power | DSP sleep | FastRPC QoS |
 |---|---|---|---|---|---|---|
-| `everyday` (default) | up to 4 | 0 | `nap:50` | burst | off | pm |
-| `cool` | up to 4 | 0 | `nap:200` | balanced | off | pm |
+| `everyday` (default) | up to 4 | 0 | `block` | burst | off | pm |
+| `cool` (long sessions) | up to 4 | 0 | `block` | high_performance | off | pm |
 | `performance` | up to 6 | 50 | `nap:50` | burst | off | poll:1000 |
 | `custom` | a `base` profile plus any knob | | | | | |
 
@@ -105,7 +105,9 @@ Custom knob limits: `threads_max` 1..6, `cpu_poll` 0..100, `npu_wait` block / sp
 nap:10..5000 us, `npu_power` one of the eight NPU modes, `npu_sleep`, `rpc_qos` off / pm / adaptive /
 poll:100..5000. `npu_sleep` with an NPU mode of "balanced" or lower is refused (it stalls decode at ~2 tok/s; above
 "balanced" it has no effect). A profile only becomes engine arguments and environment; the app never writes
-clocks, governors or thermal settings.
+clocks, governors or thermal settings. `block` needs the 21 Dec 2026 engine build or newer (on b344b48 a blocking
+NPU wait gave 2 tok/s). The Hexagon engine runs with `GGML_HEXAGON_MM_SELECT=2` (FP16 HMX): the upstream default
+W8A8 path is not near-lossless (K1221: mean KLD 0.016 against 0.0011).
 
 ## Crates
 
